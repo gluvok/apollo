@@ -11,13 +11,40 @@ export interface RoughSvgPath {
 
 const gen = rough.generator();
 
+const PATH_DECIMALS = 2;
+
 function toPaths(drawable: ReturnType<typeof gen.rectangle>): RoughSvgPath[] {
-  return gen.toPaths(drawable).map((item) => ({
-    d: item.d,
-    stroke: item.stroke,
-    strokeWidth: item.strokeWidth,
-    fill: item.fill ?? "none",
-  }));
+  const options = drawable.options ?? gen.defaultOptions;
+  const paths: RoughSvgPath[] = [];
+
+  for (const set of drawable.sets ?? []) {
+    if (set.type === "path") {
+      paths.push({
+        d: gen.opsToPath(set, PATH_DECIMALS),
+        stroke: options.stroke,
+        strokeWidth: options.strokeWidth,
+        fill: "none",
+      });
+    } else if (set.type === "fillPath") {
+      paths.push({
+        d: gen.opsToPath(set, PATH_DECIMALS),
+        stroke: "none",
+        strokeWidth: 0,
+        fill: options.fill ?? "none",
+      });
+    } else if (set.type === "fillSketch") {
+      const fillWeight =
+        options.fillWeight < 0 ? options.strokeWidth / 2 : options.fillWeight;
+      paths.push({
+        d: gen.opsToPath(set, PATH_DECIMALS),
+        stroke: options.fill ?? "none",
+        strokeWidth: fillWeight,
+        fill: "none",
+      });
+    }
+  }
+
+  return paths;
 }
 
 export function roughRect(
