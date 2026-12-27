@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-27",
+  "framework": "Next.js 16.5.1 (App Router, Turbopack, cacheComponents: true, partialPrefetching: true)",
+  "styling": "Tailwind CSS v4.3.5 + shadcn/ui (base-nova, hugeicons) + app/globals.css",
+  "motionLibraries": ["gsap 3.15.1", "@gsap/react 2.1.2", "motion 15.0.2"],
+  "formLibraries": ["react-hook-form 7.93.0", "zod 4.6.7", "@hookform/resolvers 7.0.15"],
+  "iconLibrary": "@hugeicons/react + @hugeicons/core-free-icons",
+  "fontsAvailable": ["Host Grotesk (next/font/google, variable)", "Atkinson Hyperlegible Mono (next/font/google, variable)"],
+  "assetsPreserved": ["public/logo.png (2048x2048 RGBA)", "public/official-weighment-slip.pdf (blank 1-page A4 placeholder)"],
+  "assetsRemoved": ["public/official-weighment-slip.jpg", "public/official-weighment-slip.png"],
+  "designDocs": ["docs/gluvok-landing-reference.md (content & design tokens only)"],
+  "designSystemLocked": false,
+  "productCapture": "none (product schematic built live inside data-slot='hero' data-kind='product')",
+  "preserved": ["next.config.ts", "components.json", "components/ui/button.tsx", "lib/utils.ts", "docs/*"],
+  "introduced": ["app/tokens.css", "app/base.css", "components/landing/*"],
+  "lint": "oxlint . (pnpm lint), oxfmt (pnpm fmt)",
+  "packageManager": "pnpm@12.29.0"
+}
