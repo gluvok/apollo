@@ -8,7 +8,7 @@ export const demoSchema = z.object({
     .trim()
     .pipe(
       z.email({
-        error: "Enter a valid email address such as name@example.com.",
+        error: "Enter a valid email.",
       }),
     ),
   phone: z

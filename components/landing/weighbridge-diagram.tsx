@@ -4,7 +4,24 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
+import {
+  Alert02Icon,
+  BarcodeScanIcon,
+  CctvCameraIcon,
+  CheckmarkCircle02Icon,
+  DeliveryTruck01Icon,
+  HardDriveIcon,
+  JusticeScale01Icon,
+  PauseIcon,
+  PlayIcon,
+  SecurityCheckIcon,
+  Tick02Icon,
+  WeightScale01Icon,
+  WifiOff01Icon,
+} from "@hugeicons/core-free-icons";
+import { Button } from "@/components/ui/button";
+import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import {
   roughCircle,
   roughLine,
@@ -12,6 +29,8 @@ import {
   roughRect,
   type RoughSvgPath,
 } from "@/lib/sketch";
+import { BADGE_TONES } from "./badge-tones";
+import { SketchBadge } from "./sketch-primitives";
 
 gsap.registerPlugin(useGSAP);
 
@@ -37,7 +56,7 @@ const PHASE_COPY: Record<PhaseState, { text: string; tone: "cool" | "person" | "
   loading: { text: "Loading at bay", tone: "cool" },
   hold: { text: "Human hold", tone: "person" },
   gross: { text: "Gross settled", tone: "cool" },
-  synced: { text: "Synced to ERP", tone: "ok" },
+  synced: { text: "Saved on LAN", tone: "ok" },
 };
 
 const EVENT_LOG = [
@@ -45,7 +64,8 @@ const EVENT_LOG = [
     id: "anpr",
     time: "21:25:04",
     channel: "ANPR",
-    message: "Front and rear cameras locked DL1LAV0581",
+    icon: CctvCameraIcon,
+    message: "Existing or new IP cameras locked DL1LAV0581",
     tone: "cool",
     activeOn: ["arriving", "tare"] as PhaseState[],
   },
@@ -53,6 +73,7 @@ const EVENT_LOG = [
     id: "safety",
     time: "22:10:02",
     channel: "Zone 01",
+    icon: Alert02Icon,
     message: "Hold triggered while person cleared deck",
     tone: "person",
     activeOn: ["loading", "hold"] as PhaseState[],
@@ -61,7 +82,8 @@ const EVENT_LOG = [
     id: "erp",
     time: "22:10:09",
     channel: "Ledger",
-    message: "Signed slip #3 pushed with SHA-256 hash",
+    icon: HardDriveIcon,
+    message: "Signed slip #3 saved offline on local LAN",
     tone: "ok",
     activeOn: ["gross", "synced"] as PhaseState[],
   },
@@ -436,7 +458,7 @@ export function WeighbridgeDiagram() {
       ref={rootRef}
       data-slot="hero"
       data-kind="product"
-      data-alt="Animated Mesto Automations weighbridge schematic drawn with roughjs showing dual ANPR, load cells, safety hold, and ERP sync"
+      data-alt="Animated Mesto Automations weighbridge schematic drawn with roughjs showing dual ANPR, load cells, safety hold, and offline local LAN ledger"
       data-loop
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -444,52 +466,80 @@ export function WeighbridgeDiagram() {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
       }}
-      className="flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-rule)] bg-[var(--color-paper-2)]"
     >
-      <div className="flex flex-nowrap items-center justify-between gap-[var(--space-sm)] border-b border-[var(--color-rule)] px-[var(--space-md)] py-[var(--space-sm)]">
-        <div className="flex min-w-0 items-center gap-[var(--space-xs)]">
-          <span className="truncate font-[family-name:var(--font-display)] text-sm font-semibold text-[var(--color-ink)]">
-            Lane 1
-            <span className="hidden sm:inline"> telemetry</span>
-          </span>
-          <span
-            role="status"
-            className={`chip shrink-0 ${
-              status.tone === "person"
-                ? "chip-person"
-                : status.tone === "ok"
-                  ? "chip-ok"
-                  : "chip-cool"
-            }`}
+      <Card className="gap-0 border border-[var(--color-rule)] py-0 ring-0">
+        <CardHeader className="flex flex-row flex-nowrap items-center justify-between gap-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-sm)]">
+          <div className="flex min-w-0 items-center gap-[var(--space-xs)]">
+            <HugeiconsIcon
+              icon={DeliveryTruck01Icon}
+              size={18}
+              strokeWidth={1.75}
+              className="shrink-0 text-[var(--color-accent)]"
+              aria-hidden="true"
+            />
+            <CardTitle className="truncate font-[family-name:var(--font-display)] text-sm font-semibold text-[var(--color-ink)]">
+              Lane 1
+              <span className="hidden sm:inline"> telemetry</span>
+            </CardTitle>
+            <SketchBadge
+              seed={91}
+              tone={
+                status.tone === "person"
+                  ? BADGE_TONES.person
+                  : status.tone === "ok"
+                    ? BADGE_TONES.ok
+                    : BADGE_TONES.cool
+              }
+              className="shrink-0"
+            >
+              <HugeiconsIcon
+                icon={
+                  status.tone === "person"
+                    ? SecurityCheckIcon
+                    : status.tone === "ok"
+                      ? CheckmarkCircle02Icon
+                      : WifiOff01Icon
+                }
+                size={13}
+                strokeWidth={1.75}
+                data-icon="inline-start"
+                aria-hidden="true"
+              />
+              {status.text}
+            </SketchBadge>
+          </div>
+
+          <CardAction className="self-center">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setUserPaused((p) => !p)}
+              aria-pressed={userPaused}
+              aria-label={userPaused ? "Play weighbridge animation" : "Pause weighbridge animation"}
+              className="min-h-11 min-w-11 shrink-0 bg-[var(--color-paper)] px-3 text-sm"
+            >
+              <HugeiconsIcon
+                icon={userPaused ? PlayIcon : PauseIcon}
+                size={14}
+                strokeWidth={1.75}
+                data-icon="inline-start"
+                aria-hidden="true"
+              />
+              <span className="hidden sm:inline">{userPaused ? "Play" : "Pause"}</span>
+            </Button>
+          </CardAction>
+        </CardHeader>
+
+        <Separator />
+
+        <CardContent className="p-0">
+        <div className="relative bg-[var(--color-paper-3)]">
+          <svg
+            viewBox="0 0 720 296"
+            className="block h-auto w-full"
+            role="img"
+            aria-label="Weighbridge telemetry system diagram: an empty truck enters from the left for tare weight, leaves to load, returns loaded from the right where a person triggers a hold before clearing, then gross and net weights route through the RPi-4B hub to the offline local LAN ledger."
           >
-            {status.text}
-          </span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setUserPaused((p) => !p)}
-          aria-pressed={userPaused}
-          aria-label={userPaused ? "Play weighbridge animation" : "Pause weighbridge animation"}
-          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-[var(--space-2xs)] rounded-[var(--radius-pill)] border border-[var(--color-rule-2)] bg-[var(--color-paper)] px-[var(--space-sm)] text-sm font-medium text-[var(--color-ink)] transition-[background-color,color] duration-[var(--dur-micro)] ease-[var(--ease-out)] hover:bg-[var(--color-paper-3)]"
-        >
-          <HugeiconsIcon
-            icon={userPaused ? PlayIcon : PauseIcon}
-            size={14}
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-          <span className="hidden sm:inline">{userPaused ? "Play" : "Pause"}</span>
-        </button>
-      </div>
-
-      <div className="relative bg-[var(--color-paper-3)]">
-        <svg
-          viewBox="0 0 720 296"
-          className="block h-auto w-full"
-          role="img"
-          aria-label="Weighbridge telemetry system diagram: an empty truck enters from the left for tare weight, leaves to load, returns loaded from the right where a person triggers a hold before clearing, then gross and net weights route through the RPi-4B hub to the ERP ledger."
-        >
           <g stroke="var(--color-rule)" strokeOpacity="0.65" strokeWidth="0.75">
             {[64, 128, 192, 248].map((y) => (
               <line key={`h-${y}`} x1="0" y1={y} x2="720" y2={y} />
@@ -525,21 +575,21 @@ export function WeighbridgeDiagram() {
               y="19"
               textAnchor="middle"
               fill="var(--color-ink)"
-              fontSize="13"
+              fontSize="12.5"
               fontFamily="var(--font-display)"
               fontWeight="600"
             >
-              ERP ledger
+              LAN ledger
             </text>
             <text
               x="62"
               y="34"
               textAnchor="middle"
               fill="var(--color-cool)"
-              fontSize="10.5"
+              fontSize="10"
               fontFamily="var(--font-outlier)"
             >
-              SHA-256 sync
+              Offline + SHA-256
             </text>
           </g>
 
@@ -783,62 +833,86 @@ export function WeighbridgeDiagram() {
         </svg>
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-[var(--space-md)] gap-y-[var(--space-sm)] border-t border-[var(--color-rule)] bg-[var(--color-paper-2)] px-[var(--space-md)] py-[var(--space-md)] sm:grid-cols-4">
+      <Separator />
+
+      <dl className="grid grid-cols-2 gap-x-[var(--space-md)] gap-y-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-md)] sm:grid-cols-4">
         <div className="min-w-0">
-          <dt className="text-xs font-normal text-[var(--color-muted)]">Vehicle</dt>
+          <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
+            <HugeiconsIcon icon={BarcodeScanIcon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>Vehicle</span>
+          </dt>
           <dd className="measured mt-[var(--space-3xs)] truncate text-md font-medium text-[var(--color-ink)]">
             {plate}
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-xs font-normal text-[var(--color-muted)]">Tare</dt>
+          <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
+            <HugeiconsIcon icon={JusticeScale01Icon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>Tare</span>
+          </dt>
           <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-ink)]">
             {tare}
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-xs font-normal text-[var(--color-muted)]">Gross</dt>
+          <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
+            <HugeiconsIcon icon={JusticeScale01Icon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>Gross</span>
+          </dt>
           <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-ink)]">
             {gross}
           </dd>
         </div>
         <div className="min-w-0">
-          <dt className="text-xs font-normal text-[var(--color-muted)]">Net weight</dt>
-          <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-cool)]">
-            {net}
+          <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-cool)]">
+            <HugeiconsIcon icon={WeightScale01Icon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>Net weight</span>
+          </dt>
+          <dd className="measured mt-[var(--space-3xs)] inline-flex items-center gap-[var(--space-2xs)] text-md font-medium text-[var(--color-cool)]">
+            <span>{net}</span>
+            {net !== "Pending" ? (
+              <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2} aria-hidden="true" />
+            ) : null}
           </dd>
         </div>
       </dl>
+      </CardContent>
 
-      <ul className="hidden divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)] bg-[var(--color-paper-2)] sm:block">
-        {EVENT_LOG.map((entry) => {
-          const isActive = entry.activeOn.includes(phase);
-          const rowTone = !isActive
-            ? ""
-            : entry.tone === "person"
-              ? "bg-[var(--color-person-soft)]"
-              : entry.tone === "ok"
-                ? "bg-[var(--color-ok-soft)]"
-                : "bg-[var(--color-cool-soft)]";
-          const channelTone =
-            entry.tone === "person"
-              ? "text-[var(--color-person)]"
-              : entry.tone === "ok"
-                ? "text-[var(--color-ok)]"
-                : "text-[var(--color-cool)]";
+      <CardFooter className="hidden flex-col items-stretch border-t bg-[var(--color-paper-2)] p-0 sm:flex">
+        <ul className="w-full divide-y divide-[var(--color-rule)]">
+          {EVENT_LOG.map((entry) => {
+            const isActive = entry.activeOn.includes(phase);
+            const rowTone = !isActive
+              ? ""
+              : entry.tone === "person"
+                ? "bg-[var(--color-person-soft)]"
+                : entry.tone === "ok"
+                  ? "bg-[var(--color-ok-soft)]"
+                  : "bg-[var(--color-cool-soft)]";
+            const channelTone =
+              entry.tone === "person"
+                ? "text-[var(--color-person)]"
+                : entry.tone === "ok"
+                  ? "text-[var(--color-ok)]"
+                  : "text-[var(--color-cool)]";
 
-          return (
-            <li
-              key={entry.id}
-              className={`grid grid-cols-[auto_5rem_minmax(0,1fr)] items-center gap-[var(--space-md)] px-[var(--space-md)] py-[var(--space-sm)] text-sm transition-[background-color] duration-[var(--dur-short)] ease-[var(--ease-out)] ${rowTone}`}
-            >
-              <span className="measured text-xs text-[var(--color-muted)]">{entry.time}</span>
-              <span className={`font-medium ${channelTone}`}>{entry.channel}</span>
-              <span className="truncate text-[var(--color-ink-2)]">{entry.message}</span>
-            </li>
-          );
-        })}
-      </ul>
+            return (
+              <li
+                key={entry.id}
+                className={`grid grid-cols-[auto_6.25rem_minmax(0,1fr)] items-center gap-[var(--space-md)] px-[var(--space-md)] py-[var(--space-sm)] text-sm transition-[background-color] duration-[var(--dur-short)] ease-[var(--ease-out)] ${rowTone}`}
+              >
+                <span className="measured text-xs text-[var(--color-muted)]">{entry.time}</span>
+                <span className={`inline-flex items-center gap-[var(--space-2xs)] font-medium ${channelTone}`}>
+                  <HugeiconsIcon icon={entry.icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{entry.channel}</span>
+                </span>
+                <span className="truncate text-[var(--color-ink-2)]">{entry.message}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </CardFooter>
+      </Card>
     </div>
   );
 }

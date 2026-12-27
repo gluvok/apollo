@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import * as z from "zod";
 import { demoSchema } from "@/lib/demo-schema";
+import { env } from "@/lib/env";
 
 const SPLITFORMS_ENDPOINT = "https://splitforms.com/api/submit";
 
@@ -16,13 +18,11 @@ export async function POST(request: Request) {
 
   const parsed = demoSchema.safeParse(rawBody);
   if (!parsed.success) {
-    const fieldErrors: Record<string, string> = {};
-    for (const issue of parsed.error.issues) {
-      const key = issue.path[0];
-      if (typeof key === "string" && !(key in fieldErrors)) {
-        fieldErrors[key] = issue.message;
-      }
-    }
+    const flat = z.flattenError(parsed.error).fieldErrors;
+    const fieldErrors: Partial<Record<"email" | "phone" | "query", string>> = {};
+    if (flat.email?.[0]) fieldErrors.email = flat.email[0];
+    if (flat.phone?.[0]) fieldErrors.phone = flat.phone[0];
+    if (flat.query?.[0]) fieldErrors.query = flat.query[0];
     return NextResponse.json(
       {
         error: "Check the highlighted fields and try again.",
@@ -32,20 +32,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const accessKey = process.env.SPLITFORMS_ACCESS_KEY?.trim();
-  if (!accessKey) {
-    return NextResponse.json(
-      {
-        error:
-          "Demo form is not configured yet. Set SPLITFORMS_ACCESS_KEY on the server and retry.",
-      },
-      { status: 503 },
-    );
-  }
-
   const { email, phone, query } = parsed.data;
   const payload: Record<string, string> = {
-    access_key: accessKey,
+    access_key: env.SPLITFORMS_ACCESS_KEY,
     email,
     query,
   };

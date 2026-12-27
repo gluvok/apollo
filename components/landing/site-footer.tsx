@@ -8,8 +8,8 @@ import {
   WifiOff01Icon,
   Wrench01Icon,
 } from "@hugeicons/core-free-icons";
+import { Separator } from "@/components/ui/separator";
 import { MestoLogo } from "./mesto-logo";
-import { SketchRule } from "./sketch-primitives";
 
 const COLUMNS = [
   {
@@ -32,9 +32,8 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="band-notebook">
-      <SketchRule seed={601} stroke="var(--color-rule-2)" />
-      <div className="site-container grid grid-cols-1 gap-[var(--space-2xl)] py-[var(--space-3xl)] md:grid-cols-12">
+    <footer className="band-notebook border-t border-[var(--color-rule)]">
+      <div className="site-container grid grid-cols-1 gap-[var(--space-2xl)] py-[var(--space-2xl)] md:grid-cols-12">
         <div className="md:col-span-5">
           <a href="#top" aria-label="Mesto Automations home" className="inline-flex items-center">
             <MestoLogo compact />
@@ -70,7 +69,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <SketchRule seed={607} stroke="var(--color-rule)" />
+      <Separator />
       <div className="site-container flex flex-col items-start justify-between gap-[var(--space-xs)] py-[var(--space-lg)] text-sm text-[var(--color-muted)] sm:flex-row sm:items-center">
         <span>© 2026 Mesto Automations</span>
         <span className="inline-flex items-center gap-[var(--space-xs)]">

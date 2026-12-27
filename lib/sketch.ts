@@ -82,20 +82,28 @@ export function freehandPath(points: number[][], options?: StrokeOptions): strin
   return pointsToSvgPath(stroke);
 }
 
-export function freehandLoopCircle(cx: number, cy: number, radius: number, wobble = 1.4): string {
+export function freehandLoopCircle(
+  cx: number,
+  cy: number,
+  radius: number,
+  wobble = 0.32,
+  phase = 0,
+): string {
   const pts: number[][] = [];
-  const steps = 20;
-  for (let i = 0; i <= steps + 2; i += 1) {
-    const t = (i / steps) * Math.PI * 2 - Math.PI * 0.55;
-    const dr = Math.sin(i * 1.7) * wobble + Math.cos(i * 0.9) * (wobble * 0.55);
-    const pressure = 0.45 + 0.4 * Math.sin((i / steps) * Math.PI);
+  const steps = 40;
+  for (let i = 0; i <= steps + 1; i += 1) {
+    const t = (i / steps) * Math.PI * 2 - Math.PI * 0.52;
+    const dr =
+      Math.sin(t * 2 + phase) * wobble +
+      Math.cos(t * 3 - phase) * (wobble * 0.35);
+    const pressure = 0.55 + 0.22 * Math.sin((i / steps) * Math.PI);
     pts.push([cx + Math.cos(t) * (radius + dr), cy + Math.sin(t) * (radius + dr), pressure]);
   }
   return freehandPath(pts, {
-    size: 2.8,
-    thinning: 0.5,
-    smoothing: 0.72,
-    streamline: 0.5,
+    size: 2.2,
+    thinning: 0.42,
+    smoothing: 0.78,
+    streamline: 0.55,
   });
 }
 
@@ -135,24 +143,4 @@ export function freehandArrowPaths(
     freehandPath(wingA, { size: 2.8, thinning: 0.55, smoothing: 0.5 }),
     freehandPath(wingB, { size: 2.8, thinning: 0.55, smoothing: 0.5 }),
   ];
-}
-
-export function sketchCornerHachure(size: number, seed: number, color: string): RoughSvgPath[] {
-  return roughPolygon(
-    [
-      [4, 4],
-      [size - 4, 4],
-      [size - 4, size - 4],
-    ],
-    {
-      stroke: "none",
-      fill: color,
-      fillStyle: "hachure",
-      hachureAngle: -42,
-      hachureGap: 6.5,
-      fillWeight: 1.15,
-      roughness: 1.1,
-      seed,
-    },
-  );
 }

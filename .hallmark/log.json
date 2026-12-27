@@ -1,5 +1,37 @@
 [
  {
+  "shape": "Field Notebook",
+  "theme": "light-matcha-field-notebook",
+  "axes": "light/manrope+geist/matcha",
+  "hero": "Stage",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "app/page.tsx",
+  "fingerprint": "Hanging|Asymmetric spans|Notebook dot-grid|Sketch frames|None|None",
+  "sections": [
+   "Hero",
+   "Diff",
+   "Record",
+   "Trail",
+   "Bento",
+   "Form",
+   "FAQ",
+   "Footer"
+  ],
+  "signature": "roughjs + GSAP 6-beat weighbridge schematic inside a hand-drawn matcha field notebook",
+  "waived": [
+   "80",
+   "47c"
+  ],
+  "prompt": "Hand-drawn field-notebook redesign with rem tokens, high Hugeicons density, offline LAN + existing IP cameras, and SplitForms demo form",
+  "date": "2026-12-27",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page"
+ },
+ {
   "shape": "Map / Diagram",
   "theme": "light-matcha-custom",
   "axes": "light/manrope+geist/matcha",

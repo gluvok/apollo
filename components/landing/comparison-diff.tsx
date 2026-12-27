@@ -9,7 +9,15 @@ import {
   Tick02Icon,
   Timer01Icon,
 } from "@hugeicons/core-free-icons";
-import { SketchCard, SketchRule } from "./sketch-primitives";
+import { Card } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 
 const DIFF_ROWS = [
   {
@@ -63,42 +71,104 @@ export function ComparisonDiff() {
           </p>
         </div>
 
-        <SketchCard
-          seed={111}
-          stroke="var(--color-ink-2)"
-          hachureColor="var(--color-signal-soft)"
-          doublePass
-          className="mt-[var(--space-2xl)]"
-        >
-          <div className="hidden grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center sm:grid">
-            <div className="px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-muted)]">
-              Stage
-            </div>
-            <div className="flex items-center gap-[var(--space-xs)] px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-bad)]">
-              <HugeiconsIcon
-                icon={CancelCircleIcon}
-                size={17}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>Manual weighbridge</span>
-            </div>
-            <div className="flex items-center gap-[var(--space-xs)] px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-ok)]">
-              <HugeiconsIcon
-                icon={CheckmarkCircle02Icon}
-                size={17}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>With Mesto Automations</span>
-            </div>
+        <Card className="mt-[var(--space-xl)] gap-0 border border-[var(--color-rule)] py-0 ring-0">
+          <div className="hidden sm:block">
+            <Table className="table-fixed">
+              <TableHeader>
+                <TableRow className="border-[var(--color-rule)] hover:bg-transparent">
+                  <TableHead className="w-[14rem] px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-muted)]">
+                    Stage
+                  </TableHead>
+                  <TableHead className="px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-bad)]">
+                    <span className="inline-flex items-center gap-[var(--space-xs)]">
+                      <HugeiconsIcon
+                        icon={CancelCircleIcon}
+                        size={17}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      Manual weighbridge
+                    </span>
+                  </TableHead>
+                  <TableHead className="px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-ok)]">
+                    <span className="inline-flex items-center gap-[var(--space-xs)]">
+                      <HugeiconsIcon
+                        icon={CheckmarkCircle02Icon}
+                        size={17}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      With Mesto Automations
+                    </span>
+                  </TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {DIFF_ROWS.map((row) => (
+                  <TableRow
+                    key={row.stage}
+                    className="border-[var(--color-rule)] hover:bg-transparent"
+                  >
+                    <TableCell className="whitespace-normal px-[var(--space-lg)] py-[var(--space-lg)] align-top text-md font-medium text-[var(--color-ink)]">
+                      <span className="inline-flex items-center gap-[var(--space-xs)]">
+                        <HugeiconsIcon
+                          icon={row.icon}
+                          size={18}
+                          strokeWidth={1.75}
+                          className="shrink-0 text-[var(--color-accent)]"
+                          aria-hidden="true"
+                        />
+                        <span>{row.stage}</span>
+                      </span>
+                    </TableCell>
+                    <TableCell className="whitespace-normal bg-[var(--color-bad-soft)]/70 px-[var(--space-lg)] py-[var(--space-lg)] align-top">
+                      <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)]">
+                        <HugeiconsIcon
+                          icon={MinusSignIcon}
+                          size={16}
+                          strokeWidth={2}
+                          className="mt-1 shrink-0 text-[var(--color-bad)]"
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-md font-medium text-[var(--color-ink)]">
+                            {row.manualTitle}
+                          </p>
+                          <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-ink-2)]">
+                            {row.manualDetail}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell className="whitespace-normal bg-[var(--color-ok-soft)]/75 px-[var(--space-lg)] py-[var(--space-lg)] align-top">
+                      <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)]">
+                        <HugeiconsIcon
+                          icon={Tick02Icon}
+                          size={17}
+                          strokeWidth={2}
+                          className="mt-0.5 shrink-0 text-[var(--color-ok)]"
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-md font-medium text-[var(--color-ink)]">
+                            {row.mestoTitle}
+                          </p>
+                          <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-ink-2)]">
+                            {row.mestoDetail}
+                          </p>
+                        </div>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </div>
 
-          {DIFF_ROWS.map((row, idx) => (
-            <div key={row.stage}>
-              <SketchRule seed={120 + idx * 7} stroke="var(--color-rule)" />
-              <div className="grid grid-cols-1 sm:grid-cols-[13.5rem_minmax(0,1fr)_minmax(0,1fr)]">
-                <div className="flex items-center gap-[var(--space-xs)] px-[var(--space-lg)] py-[var(--space-md)] text-md font-medium text-[var(--color-ink)] sm:py-[var(--space-lg)]">
+          <div className="divide-y divide-[var(--color-rule)] sm:hidden">
+            {DIFF_ROWS.map((row) => (
+              <div key={row.stage}>
+                <div className="flex items-center gap-[var(--space-xs)] px-[var(--space-lg)] py-[var(--space-md)] text-md font-medium text-[var(--color-ink)]">
                   <HugeiconsIcon
                     icon={row.icon}
                     size={18}
@@ -108,8 +178,7 @@ export function ComparisonDiff() {
                   />
                   <span>{row.stage}</span>
                 </div>
-
-                <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)] bg-[var(--color-bad-soft)]/70 px-[var(--space-lg)] py-[var(--space-md)] sm:py-[var(--space-lg)]">
+                <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)] bg-[var(--color-bad-soft)]/70 px-[var(--space-lg)] py-[var(--space-md)]">
                   <HugeiconsIcon
                     icon={MinusSignIcon}
                     size={16}
@@ -118,17 +187,14 @@ export function ComparisonDiff() {
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[var(--color-bad)] sm:hidden">
-                      Manual weighbridge
-                    </p>
+                    <p className="text-sm font-medium text-[var(--color-bad)]">Manual weighbridge</p>
                     <p className="text-md font-medium text-[var(--color-ink)]">{row.manualTitle}</p>
                     <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-ink-2)]">
                       {row.manualDetail}
                     </p>
                   </div>
                 </div>
-
-                <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)] bg-[var(--color-ok-soft)]/75 px-[var(--space-lg)] py-[var(--space-md)] sm:py-[var(--space-lg)]">
+                <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)] bg-[var(--color-ok-soft)]/75 px-[var(--space-lg)] py-[var(--space-md)]">
                   <HugeiconsIcon
                     icon={Tick02Icon}
                     size={17}
@@ -137,7 +203,7 @@ export function ComparisonDiff() {
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[var(--color-ok)] sm:hidden">
+                    <p className="text-sm font-medium text-[var(--color-ok)]">
                       With Mesto Automations
                     </p>
                     <p className="text-md font-medium text-[var(--color-ink)]">{row.mestoTitle}</p>
@@ -147,9 +213,9 @@ export function ComparisonDiff() {
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </SketchCard>
+            ))}
+          </div>
+        </Card>
       </div>
     </section>
   );

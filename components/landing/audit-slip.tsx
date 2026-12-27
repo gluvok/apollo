@@ -13,8 +13,21 @@ import {
   JusticeScale01Icon,
   WeightScale01Icon,
 } from "@hugeicons/core-free-icons";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { roughRect } from "@/lib/sketch";
-import { SketchCard, SketchControlBorder, SketchRule } from "./sketch-primitives";
+import { BADGE_TONES } from "./badge-tones";
+import { SketchBadge } from "./sketch-primitives";
 
 const NET_HACHURE = roughRect(2, 2, 196, 96, {
   stroke: "none",
@@ -43,28 +56,26 @@ export function AuditSlip() {
           <a
             href="/official-weighment-slip.pdf"
             download="Official-Weighment-Slip-DL1LAV0581.pdf"
-            className="btn-secondary shrink-0"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "min-h-12 shrink-0 bg-[var(--color-paper-2)] px-6 text-base",
+            )}
           >
-            <SketchControlBorder seed={211} stroke="var(--color-ink-2)" />
             <HugeiconsIcon
               icon={Download04Icon}
               size={18}
               strokeWidth={1.75}
+              data-icon="inline-start"
               className="text-[var(--color-accent)]"
               aria-hidden="true"
             />
-            <span>Download sample PDF</span>
+            Download sample PDF
           </a>
         </div>
 
-        <article className="mt-[var(--space-2xl)]">
-          <SketchCard
-            seed={215}
-            stroke="var(--color-ink-2)"
-            hachureColor="var(--color-cool-soft)"
-            doublePass
-          >
-            <div className="flex flex-wrap items-start justify-between gap-[var(--space-md)] px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
+        <article className="mt-[var(--space-xl)]">
+          <Card className="gap-0 border border-[var(--color-rule)] py-0 ring-0">
+            <CardHeader className="flex flex-col gap-[var(--space-md)] px-[var(--space-lg)] py-[var(--space-lg)] sm:grid sm:grid-cols-[1fr_auto] sm:items-start sm:px-[var(--space-xl)]">
               <div className="flex items-start gap-[var(--space-sm)]">
                 <HugeiconsIcon
                   icon={Building02Icon}
@@ -74,16 +85,16 @@ export function AuditSlip() {
                   aria-hidden="true"
                 />
                 <div>
-                  <h3 className="text-title font-semibold text-[var(--color-ink)]">
+                  <CardTitle className="font-[family-name:var(--font-display)] text-[length:var(--text-title)] font-semibold text-[var(--color-ink)]">
                     Mesto Automations
-                  </h3>
-                  <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
+                  </CardTitle>
+                  <CardDescription className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
                     Example Aggregates Plant
-                  </p>
+                  </CardDescription>
                 </div>
               </div>
 
-              <div className="flex flex-col items-start gap-[var(--space-xs)] sm:items-end">
+              <CardAction className="flex flex-col items-start gap-[var(--space-xs)] self-start justify-self-start sm:items-end sm:justify-self-end">
                 <div className="flex flex-wrap items-center gap-[var(--space-xs)]">
                   <span className="measured inline-flex items-center gap-[var(--space-2xs)] text-md font-medium text-[var(--color-ink)]">
                     <HugeiconsIcon
@@ -95,19 +106,26 @@ export function AuditSlip() {
                     />
                     Slip #3
                   </span>
-                  <span className="chip chip-cool">
-                    <HugeiconsIcon icon={CpuIcon} size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <SketchBadge seed={241} tone={BADGE_TONES.cool}>
+                    <HugeiconsIcon
+                      icon={CpuIcon}
+                      size={14}
+                      strokeWidth={1.75}
+                      data-icon="inline-start"
+                      aria-hidden="true"
+                    />
                     Automatic
-                  </span>
-                  <span className="chip chip-ok">
+                  </SketchBadge>
+                  <SketchBadge seed={247} tone={BADGE_TONES.ok}>
                     <HugeiconsIcon
                       icon={CheckmarkCircle02Icon}
                       size={14}
                       strokeWidth={1.75}
+                      data-icon="inline-start"
                       aria-hidden="true"
                     />
                     Verified
-                  </span>
+                  </SketchBadge>
                 </div>
                 <time
                   dateTime="2026-11-26T22:10:09"
@@ -116,146 +134,146 @@ export function AuditSlip() {
                   <HugeiconsIcon icon={Clock01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
                   Recorded Nov 26, 2026, 22:10
                 </time>
-              </div>
-            </div>
+              </CardAction>
+            </CardHeader>
 
-            <SketchRule seed={229} stroke="var(--color-rule)" />
+            <Separator />
 
-            <div className="grid grid-cols-1 divide-y divide-[var(--color-rule)] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] sm:divide-x sm:divide-y-0">
-              <div className="relative px-[var(--space-lg)] py-[var(--space-xl)] sm:px-[var(--space-xl)]">
-                <svg
-                  viewBox="0 0 200 100"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-                >
-                  {NET_HACHURE.map((p, idx) => (
-                    <path
-                      key={idx}
-                      d={p.d}
-                      stroke={p.stroke}
-                      strokeWidth={p.strokeWidth}
-                      fill={p.fill}
-                    />
-                  ))}
-                </svg>
-                <div className="relative z-10">
-                  <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-cool)]">
+            <CardContent className="p-0">
+              <div className="grid grid-cols-1 divide-y divide-[var(--color-rule)] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] sm:divide-x sm:divide-y-0">
+                <div className="relative px-[var(--space-lg)] py-[var(--space-xl)] sm:px-[var(--space-xl)]">
+                  <svg
+                    viewBox="0 0 200 100"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+                  >
+                    {NET_HACHURE.map((p, idx) => (
+                      <path
+                        key={idx}
+                        d={p.d}
+                        stroke={p.stroke}
+                        strokeWidth={p.strokeWidth}
+                        fill={p.fill}
+                      />
+                    ))}
+                  </svg>
+                  <div className="relative z-10">
+                    <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-cool)]">
+                      <HugeiconsIcon
+                        icon={WeightScale01Icon}
+                        size={16}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      <span>Net weight (gross minus tare)</span>
+                    </p>
+                    <p className="reading mt-[var(--space-sm)] text-[clamp(2.5rem,4vw,3.5rem)] text-[var(--color-cool)]">
+                      3,200&nbsp;kg
+                    </p>
+                    <p className="mt-[var(--space-xs)] text-sm text-[var(--color-ink-2)]">
+                      Certified payload
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
+                  <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
-                      icon={WeightScale01Icon}
+                      icon={JusticeScale01Icon}
                       size={16}
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
-                    <span>Net weight (gross minus tare)</span>
+                    <span>Gross weight</span>
                   </p>
-                  <p className="reading mt-[var(--space-sm)] text-[clamp(2.5rem,4vw,3.5rem)] text-[var(--color-cool)]">
-                    3,200&nbsp;kg
+                  <p className="measured mt-[var(--space-xs)] text-2xl font-medium text-[var(--color-ink)]">
+                    6,750&nbsp;kg
                   </p>
-                  <p className="mt-[var(--space-xs)] text-sm text-[var(--color-ink-2)]">
-                    Certified payload
+                  <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
+                    Total platform weight
+                  </p>
+                </div>
+
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
+                  <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
+                    <HugeiconsIcon
+                      icon={JusticeScale01Icon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>Tare weight</span>
+                  </p>
+                  <p className="measured mt-[var(--space-xs)] text-2xl font-medium text-[var(--color-ink)]">
+                    3,550&nbsp;kg
+                  </p>
+                  <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
+                    Unladen weight
                   </p>
                 </div>
               </div>
 
-              <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
-                <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
-                  <HugeiconsIcon
-                    icon={JusticeScale01Icon}
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>Gross weight</span>
-                </p>
-                <p className="measured mt-[var(--space-xs)] text-2xl font-medium text-[var(--color-ink)]">
-                  6,750&nbsp;kg
-                </p>
-                <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
-                  Total platform weight
-                </p>
-              </div>
+              <Separator />
 
-              <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
-                <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
-                  <HugeiconsIcon
-                    icon={JusticeScale01Icon}
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>Tare weight</span>
-                </p>
-                <p className="measured mt-[var(--space-xs)] text-2xl font-medium text-[var(--color-ink)]">
-                  3,550&nbsp;kg
-                </p>
-                <p className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
-                  Unladen weight
-                </p>
-              </div>
-            </div>
+              <dl className="grid grid-cols-1 divide-y divide-[var(--color-rule)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
+                  <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
+                    <HugeiconsIcon
+                      icon={DeliveryTruck01Icon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>Vehicle registration</span>
+                  </dt>
+                  <dd className="measured mt-[var(--space-xs)] text-lg font-medium text-[var(--color-ink)]">
+                    DL1LAV0581
+                  </dd>
+                  <dd className="measured mt-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                    Entries #5 to #6
+                  </dd>
+                </div>
 
-            <SketchRule seed={233} stroke="var(--color-rule)" />
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
+                  <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
+                    <HugeiconsIcon
+                      icon={Calendar03Icon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>Scale in</span>
+                  </dt>
+                  <dd className="measured mt-[var(--space-xs)] text-md font-medium text-[var(--color-ink)]">
+                    Nov 26, 2026, 21:25
+                  </dd>
+                  <dd className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
+                    Gate 3 East Outbound
+                  </dd>
+                </div>
 
-            <dl className="grid grid-cols-1 divide-y divide-[var(--color-rule)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
-                <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
-                  <HugeiconsIcon
-                    icon={DeliveryTruck01Icon}
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>Vehicle registration</span>
-                </dt>
-                <dd className="measured mt-[var(--space-xs)] text-lg font-medium text-[var(--color-ink)]">
-                  DL1LAV0581
-                </dd>
-                <dd className="measured mt-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
-                  Entries #5 to #6
-                </dd>
-              </div>
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
+                  <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
+                    <HugeiconsIcon
+                      icon={Calendar03Icon}
+                      size={16}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    <span>Scale out</span>
+                  </dt>
+                  <dd className="measured mt-[var(--space-xs)] text-md font-medium text-[var(--color-ink)]">
+                    Nov 26, 2026, 22:10
+                  </dd>
+                  <dd className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
+                    Terminal 1 Bulk Scale
+                  </dd>
+                </div>
+              </dl>
+            </CardContent>
 
-              <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
-                <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
-                  <HugeiconsIcon
-                    icon={Calendar03Icon}
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>Scale in</span>
-                </dt>
-                <dd className="measured mt-[var(--space-xs)] text-md font-medium text-[var(--color-ink)]">
-                  Nov 26, 2026, 21:25
-                </dd>
-                <dd className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
-                  Gate 3 East Outbound
-                </dd>
-              </div>
-
-              <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
-                <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
-                  <HugeiconsIcon
-                    icon={Calendar03Icon}
-                    size={16}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>Scale out</span>
-                </dt>
-                <dd className="measured mt-[var(--space-xs)] text-md font-medium text-[var(--color-ink)]">
-                  Nov 26, 2026, 22:10
-                </dd>
-                <dd className="mt-[var(--space-2xs)] text-sm text-[var(--color-muted)]">
-                  Terminal 1 Bulk Scale
-                </dd>
-              </div>
-            </dl>
-
-            <SketchRule seed={239} stroke="var(--color-rule)" />
-
-            <div className="flex flex-col justify-between gap-[var(--space-xs)] rounded-b-[var(--radius-card)] bg-[var(--color-paper-3)] px-[var(--space-lg)] py-[var(--space-md)] text-sm sm:flex-row sm:items-center sm:px-[var(--space-xl)]">
+            <CardFooter className="flex flex-col items-start justify-between gap-[var(--space-xs)] border-t border-[var(--color-rule)] bg-[var(--color-paper-3)] px-[var(--space-lg)] py-[var(--space-md)] text-sm sm:flex-row sm:items-center sm:px-[var(--space-xl)]">
               <div className="flex min-w-0 flex-wrap items-center gap-[var(--space-xs)]">
                 <HugeiconsIcon
                   icon={FingerPrintIcon}
@@ -278,8 +296,8 @@ export function AuditSlip() {
                 />
                 <span>Sample record; PDF download is currently a blank placeholder file.</span>
               </span>
-            </div>
-          </SketchCard>
+            </CardFooter>
+          </Card>
         </article>
       </div>
     </section>

@@ -2,7 +2,6 @@ import { AuditSlip } from "@/components/landing/audit-slip";
 import { ComparisonDiff } from "@/components/landing/comparison-diff";
 import { FaqSection } from "@/components/landing/faq-section";
 import { HeroSection } from "@/components/landing/hero-section";
-import { MatchaStrokeDivider } from "@/components/landing/matcha-stroke";
 import { PilotSection } from "@/components/landing/pilot-section";
 import { RetrofitTrail } from "@/components/landing/retrofit-trail";
 import { SiteFooter } from "@/components/landing/site-footer";
@@ -17,9 +16,7 @@ export default function Home() {
         <HeroSection />
         <ComparisonDiff />
         <AuditSlip />
-        <MatchaStrokeDivider />
         <RetrofitTrail />
-        <MatchaStrokeDivider />
         <YardCapabilities />
         <PilotSection />
         <FaqSection />

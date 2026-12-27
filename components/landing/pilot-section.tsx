@@ -1,11 +1,18 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Tick02Icon } from "@hugeicons/core-free-icons";
+import {
+  CctvCameraIcon,
+  Clock01Icon,
+  ShieldCheckIcon,
+  WifiOff01Icon,
+} from "@hugeicons/core-free-icons";
 import { PilotForm } from "./pilot-form";
+import { FreehandArrow } from "./sketch-primitives";
 
 const TERMS = [
-  "OIML R76 legal metrology",
-  "No per-site software licence fee",
-  "4-hour non-intrusive retrofit",
+  { label: "OIML R76 legal metrology", icon: ShieldCheckIcon },
+  { label: "Reuses existing IP cameras", icon: CctvCameraIcon },
+  { label: "Works offline on 1 bridge or LAN", icon: WifiOff01Icon },
+  { label: "4-hour non-intrusive retrofit", icon: Clock01Icon },
 ] as const;
 
 export function PilotSection() {
@@ -13,7 +20,7 @@ export function PilotSection() {
     <section
       id="contact"
       aria-label="Book a demo"
-      className="section-band border-y border-[var(--color-rule)] bg-[var(--color-paper-3)]"
+      className="section-band band-notebook border-y border-[var(--color-rule)]"
     >
       <div className="site-container grid grid-cols-1 items-center gap-[var(--space-2xl)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="min-w-0">
@@ -21,27 +28,35 @@ export function PilotSection() {
             Run a <span className="whitespace-nowrap">4-hour</span> deck pilot.
           </h2>
           <p className="lead mt-[var(--space-md)] max-w-[44ch] text-[var(--color-ink-2)]">
-            Tell us where your site is. We’ll reply within 24 hours with a pilot plan and
-            calibration specs.
+            Tell us about your weighbridges, existing cameras, and site layout. We reply within 24
+            hours with a pilot plan.
           </p>
 
           <ul className="mt-[var(--space-lg)] space-y-[var(--space-sm)]">
             {TERMS.map((term) => (
               <li
-                key={term}
+                key={term.label}
                 className="flex items-center gap-[var(--space-xs)] text-md text-[var(--color-ink-2)]"
               >
                 <HugeiconsIcon
-                  icon={Tick02Icon}
+                  icon={term.icon}
                   size={18}
-                  strokeWidth={2}
-                  className="shrink-0 text-[var(--color-ok)]"
+                  strokeWidth={1.75}
+                  className="shrink-0 text-[var(--color-accent)]"
                   aria-hidden="true"
                 />
-                <span>{term}</span>
+                <span>{term.label}</span>
               </li>
             ))}
           </ul>
+
+          <div
+            aria-hidden="true"
+            className="mt-[var(--space-lg)] hidden items-center gap-[var(--space-xs)] lg:flex"
+          >
+            <span className="hand-note">Send your site query</span>
+            <FreehandArrow direction="right" className="h-8 w-20" />
+          </div>
         </div>
 
         <div className="min-w-0">

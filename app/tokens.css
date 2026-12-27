@@ -67,9 +67,9 @@
   --container: 90rem;
   --gutter: 4rem;
   --gap-columns: 2rem;
-  --section-gap-s: 7rem;
-  --section-gap: 8rem;
-  --section-gap-l: 9rem;
+  --section-gap-s: 4rem;
+  --section-gap: 4rem;
+  --section-gap-l: 4.75rem;
   --nav-height: 4.25rem;
   --z-base: 1;
   --z-raised: 10;
@@ -85,17 +85,17 @@
 @media (max-width: 60rem) {
   :root {
     --gutter: 1.5rem;
-    --section-gap-s: 4.75rem;
-    --section-gap: 5.5rem;
-    --section-gap-l: 6.5rem;
+    --section-gap-s: 3rem;
+    --section-gap: 3.25rem;
+    --section-gap-l: 3.75rem;
   }
 }
 @media (max-width: 40rem) {
   :root {
     --gutter: 1rem;
-    --section-gap-s: 3.5rem;
-    --section-gap: 4.25rem;
-    --section-gap-l: 5rem;
+    --section-gap-s: 2.5rem;
+    --section-gap: 2.75rem;
+    --section-gap-l: 3rem;
     --gap-columns: 1rem;
   }
 }
