@@ -3,11 +3,13 @@ import { demoSchema } from "./demo-schema";
 
 const originalKey = process.env.SPLITFORMS_ACCESS_KEY;
 const originalSkip = process.env.SKIP_ENV_VALIDATION;
+const originalSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 async function loadRoute(accessKey = "test-secret-key") {
   vi.resetModules();
   process.env.SPLITFORMS_ACCESS_KEY = accessKey;
   delete process.env.SKIP_ENV_VALIDATION;
+  delete process.env.NEXT_PUBLIC_SITE_URL;
   const mod = await import("../app/api/demo/route");
   return mod.POST;
 }
@@ -18,6 +20,9 @@ afterEach(() => {
 
   if (originalSkip === undefined) delete process.env.SKIP_ENV_VALIDATION;
   else process.env.SKIP_ENV_VALIDATION = originalSkip;
+
+  if (originalSiteUrl === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+  else process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
 
   vi.restoreAllMocks();
   vi.resetModules();
@@ -82,6 +87,26 @@ describe("env validation (@t3-oss/env-nextjs)", () => {
     process.env.SKIP_ENV_VALIDATION = "true";
 
     await expect(import("./env")).resolves.toHaveProperty("env");
+  });
+
+  it("rejects malformed NEXT_PUBLIC_SITE_URL", async () => {
+    vi.resetModules();
+    process.env.SPLITFORMS_ACCESS_KEY = "test-key";
+    delete process.env.SKIP_ENV_VALIDATION;
+    process.env.NEXT_PUBLIC_SITE_URL = "not-a-valid-url";
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await expect(import("./env")).rejects.toThrow("Invalid environment variables");
+    expect(errorSpy).toHaveBeenCalled();
+  });
+
+  it("strips trailing slashes in getSiteUrl", async () => {
+    vi.resetModules();
+    process.env.SPLITFORMS_ACCESS_KEY = "test-key";
+    delete process.env.SKIP_ENV_VALIDATION;
+    const { getSiteUrl } = await import("./site");
+    expect(getSiteUrl("https://example.com///")).toBe("https://example.com");
+    expect(getSiteUrl(undefined)).toBe("http://localhost:3000");
   });
 });
 

@@ -2,11 +2,13 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CctvCameraIcon,
   CheckmarkCircle02Icon,
+  Clock01Icon,
   CpuIcon,
   DeliveryTruck01Icon,
   FingerPrintIcon,
   HardDriveIcon,
   Invoice01Icon,
+  Location01Icon,
   NetworkIcon,
   PlugSocketIcon,
   PrinterIcon,
@@ -250,6 +252,65 @@ export function RetrofitTrail() {
                     </div>
                   </dl>
                 </CardContent>
+                <Separator />
+                <dl className="grid grid-cols-1 gap-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-md)] sm:grid-cols-2 sm:gap-[var(--space-md)]">
+                  <div>
+                    <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                      <HugeiconsIcon
+                        icon={Clock01Icon}
+                        size={13}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      In time
+                    </dt>
+                    <dd className="measured mt-[var(--space-3xs)] text-sm font-medium text-[var(--color-ink)]">
+                      09:14
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                      <HugeiconsIcon
+                        icon={Clock01Icon}
+                        size={13}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      Out time
+                    </dt>
+                    <dd className="measured mt-[var(--space-3xs)] text-sm font-medium text-[var(--color-ink)]">
+                      09:52
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                      <HugeiconsIcon
+                        icon={Location01Icon}
+                        size={13}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      In center
+                    </dt>
+                    <dd className="mt-[var(--space-3xs)] text-sm font-medium text-[var(--color-ink)]">
+                      Gate 1 Inbound
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                      <HugeiconsIcon
+                        icon={Location01Icon}
+                        size={13}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                      Out center
+                    </dt>
+                    <dd className="mt-[var(--space-3xs)] text-sm font-medium text-[var(--color-ink)]">
+                      Terminal 1 Outbound
+                    </dd>
+                  </div>
+                </dl>
               </Card>
             </div>
           </li>
