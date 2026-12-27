@@ -56,7 +56,7 @@ export const FAQS = [
 export function FaqSection() {
   return (
     <section id="faq" aria-label="Frequently asked questions" className="section-open">
-      <div className="site-container grid grid-cols-1 gap-[var(--space-2xl)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+      <div className="site-container grid grid-cols-1 gap-[var(--space-2xl)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center">
         <div className="min-w-0">
           <h2 className="text-section font-semibold leading-[1.06] tracking-[var(--tracking-display)] text-[var(--color-ink)]">
             Questions
