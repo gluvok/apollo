@@ -1,7 +1,10 @@
+import type { ComponentProps } from "react";
+import type { HugeiconsIcon } from "@hugeicons/react";
 import {
   Alert01Icon,
   Alert02Icon,
   BarcodeScanIcon,
+  Building01Icon,
   Building02Icon,
   CableIcon,
   CalendarCheckIn01Icon,
@@ -14,9 +17,9 @@ import {
   CheckmarkCircle02Icon,
   Clock01Icon,
   CloudOffIcon,
+  ContainerTruck01Icon,
   CpuIcon,
   DatabaseSyncIcon,
-  DeliveryTruck01Icon,
   Download04Icon,
   Factory01Icon,
   FileVerifiedIcon,
@@ -25,9 +28,7 @@ import {
   HardDriveIcon,
   HelpCircleIcon,
   Invoice01Icon,
-  JusticeScale01Icon,
   Layers01Icon,
-  Location01Icon,
   Login02Icon,
   Logout02Icon,
   Mail01Icon,
@@ -41,7 +42,7 @@ import {
   PrinterIcon,
   SecurityCheckIcon,
   SentIcon,
-  Settings02Icon,
+  Settings01Icon,
   ShieldCheckIcon,
   Tick02Icon,
   Timer01Icon,
@@ -49,9 +50,13 @@ import {
   ToolsIcon,
   WeightIcon,
   WeightScale01Icon,
+  WeightScaleIcon,
   WifiOff01Icon,
   Wrench01Icon,
 } from "@hugeicons/core-free-icons";
+
+/** An icon from the Hugeicons set, matching the type HugeiconsIcon accepts. */
+export type AppIcon = ComponentProps<typeof HugeiconsIcon>["icon"];
 
 export const ICON_MAP = {
   howItWorks: GitCompareIcon,
@@ -61,16 +66,16 @@ export const ICON_MAP = {
   faq: HelpCircleIcon,
   bookDemo: SentIcon,
   menu: Menu01Icon,
-  vehicleLane: DeliveryTruck01Icon,
+  vehicleLane: ContainerTruck01Icon,
   vehiclePlate: BarcodeScanIcon,
   inTime: Login02Icon,
   outTime: Logout02Icon,
   scaleIn: CalendarCheckIn01Icon,
   scaleOut: CalendarCheckOut01Icon,
-  inCenter: Location01Icon,
+  inCenter: Building01Icon,
   outCenter: Factory01Icon,
   tare: WeightIcon,
-  gross: JusticeScale01Icon,
+  gross: WeightScaleIcon,
   net: WeightScale01Icon,
   recordedAt: Clock01Icon,
   turnaround: Timer01Icon,
@@ -86,7 +91,7 @@ export const ICON_MAP = {
   loadCells: PlugSocketIcon,
   hardwareFit: ToolsIcon,
   existingPlatform: CableIcon,
-  calibrate: Settings02Icon,
+  calibrate: Settings01Icon,
   printSlip: PrinterIcon,
   plant: Building02Icon,
   recordProof: FileVerifiedIcon,

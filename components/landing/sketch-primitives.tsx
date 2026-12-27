@@ -47,9 +47,9 @@ function getBadgeBorderPaths(seed: number, stroke: string): RoughSvgPath[] {
   if (!paths) {
     paths = roughRect(2, 2, 196, 38, {
       stroke,
-      strokeWidth: 1.25,
-      roughness: 0.75,
-      bowing: 0.28,
+      strokeWidth: 1.0,
+      roughness: 0.65,
+      bowing: 0.24,
       disableMultiStroke: true,
       seed,
     });
@@ -74,7 +74,7 @@ export function FreehandCircleNumber({ step }: { step: 1 | 2 | 3 }) {
       <svg
         viewBox="0 0 44 44"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full text-[var(--color-accent)]"
+        className="pointer-events-none absolute inset-0 h-full w-full text-[var(--color-accent)] opacity-85"
       >
         <path d={CIRCLE_PATH_CACHE[step]} fill="currentColor" />
       </svg>
@@ -128,7 +128,7 @@ export function FreehandVerticalLine({
       aria-hidden="true"
       data-sketch-connector=""
       className={cn(
-        "pointer-events-none block w-4 flex-1 text-[var(--color-rule-2)]",
+        "pointer-events-none block w-4 flex-1 text-[var(--color-rule-2)] opacity-75",
         className,
       )}
     >
@@ -174,11 +174,11 @@ export function SketchBadge({ tone, seed, className, children }: SketchBadgeProp
               fill={item.fill}
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeOpacity="0.7"
+              strokeOpacity="0.46"
               vectorEffect="non-scaling-stroke"
             />
           ))}
-          <path d={BADGE_ACCENT_D} fill={tone.stroke} fillOpacity="0.45" />
+          <path d={BADGE_ACCENT_D} fill={tone.stroke} fillOpacity="0.28" />
         </svg>
       </span>
       {children}
