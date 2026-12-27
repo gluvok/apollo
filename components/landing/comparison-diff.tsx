@@ -1,14 +1,4 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  CancelCircleIcon,
-  CctvCameraIcon,
-  CheckmarkCircle02Icon,
-  DatabaseSyncIcon,
-  FileVerifiedIcon,
-  MinusSignIcon,
-  Tick02Icon,
-  Timer01Icon,
-} from "@hugeicons/core-free-icons";
 import { Card } from "@/components/ui/card";
 import {
   Table,
@@ -18,11 +8,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { ICON_MAP } from "./icon-map";
 
 const DIFF_ROWS = [
   {
     stage: "Identification",
-    icon: CctvCameraIcon,
+    icon: ICON_MAP.cameras,
     manualTitle: "Operator types the plate by hand",
     manualDetail: "Typos and swapped trucks.",
     mestoTitle: "ANPR reads front and rear plates",
@@ -30,15 +21,15 @@ const DIFF_ROWS = [
   },
   {
     stage: "Turnaround",
-    icon: Timer01Icon,
+    icon: ICON_MAP.turnaround,
     manualTitle: "3 to 5 minutes per weighment",
     manualDetail: "Queues back up at the gate.",
     mestoTitle: "About 10 seconds per truck",
-    mestoDetail: "Barrier opens on a stable reading.",
+    mestoDetail: "Slip logs automatically on a stable reading.",
   },
   {
     stage: "Record proof",
-    icon: FileVerifiedIcon,
+    icon: ICON_MAP.recordProof,
     manualTitle: "Paper slip, rubber stamp",
     manualDetail: "No proof of what was on the deck.",
     mestoTitle: "Timestamped digital slip",
@@ -46,7 +37,7 @@ const DIFF_ROWS = [
   },
   {
     stage: "Storage and export",
-    icon: DatabaseSyncIcon,
+    icon: ICON_MAP.lanSync,
     manualTitle: "Re-keyed into spreadsheets at day end",
     manualDetail: "Numbers drift, disputes follow.",
     mestoTitle: "Saved offline across LAN",
@@ -82,7 +73,7 @@ export function ComparisonDiff() {
                   <TableHead className="px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-bad)]">
                     <span className="inline-flex items-center gap-[var(--space-xs)]">
                       <HugeiconsIcon
-                        icon={CancelCircleIcon}
+                        icon={ICON_MAP.manualCross}
                         size={17}
                         strokeWidth={1.75}
                         aria-hidden="true"
@@ -93,7 +84,7 @@ export function ComparisonDiff() {
                   <TableHead className="px-[var(--space-lg)] py-[var(--space-md)] text-sm font-medium text-[var(--color-ok)]">
                     <span className="inline-flex items-center gap-[var(--space-xs)]">
                       <HugeiconsIcon
-                        icon={CheckmarkCircle02Icon}
+                        icon={ICON_MAP.confirmed}
                         size={17}
                         strokeWidth={1.75}
                         aria-hidden="true"
@@ -124,7 +115,7 @@ export function ComparisonDiff() {
                     <TableCell className="whitespace-normal bg-[var(--color-bad-soft)]/70 px-[var(--space-lg)] py-[var(--space-lg)] align-top">
                       <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)]">
                         <HugeiconsIcon
-                          icon={MinusSignIcon}
+                          icon={ICON_MAP.manualMinus}
                           size={16}
                           strokeWidth={2}
                           className="mt-1 shrink-0 text-[var(--color-bad)]"
@@ -143,7 +134,7 @@ export function ComparisonDiff() {
                     <TableCell className="whitespace-normal bg-[var(--color-ok-soft)]/75 px-[var(--space-lg)] py-[var(--space-lg)] align-top">
                       <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)]">
                         <HugeiconsIcon
-                          icon={Tick02Icon}
+                          icon={ICON_MAP.check}
                           size={17}
                           strokeWidth={2}
                           className="mt-0.5 shrink-0 text-[var(--color-ok)]"
@@ -180,7 +171,7 @@ export function ComparisonDiff() {
                 </div>
                 <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)] bg-[var(--color-bad-soft)]/70 px-[var(--space-lg)] py-[var(--space-md)]">
                   <HugeiconsIcon
-                    icon={MinusSignIcon}
+                    icon={ICON_MAP.manualMinus}
                     size={16}
                     strokeWidth={2}
                     className="mt-1 shrink-0 text-[var(--color-bad)]"
@@ -196,7 +187,7 @@ export function ComparisonDiff() {
                 </div>
                 <div className="grid grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-[var(--space-xs)] bg-[var(--color-ok-soft)]/75 px-[var(--space-lg)] py-[var(--space-md)]">
                   <HugeiconsIcon
-                    icon={Tick02Icon}
+                    icon={ICON_MAP.check}
                     size={17}
                     strokeWidth={2}
                     className="mt-0.5 shrink-0 text-[var(--color-ok)]"

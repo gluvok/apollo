@@ -16,7 +16,7 @@ ${SITE_NAME} provides unmanned weighbridge automation retrofits for industrial s
 - Reuses existing RTSP or ONVIF IP cameras directly, adding new ANPR angles only where needed.
 - Supports all major load cell and indicator manufacturers (including Avery, Mettler Toledo, and Rice Lake) with serial or Ethernet output.
 - Pairs front and rear plate reads with dual-angle camera captures and signs each weighment record with a SHA-256 hash.
-- Typical weighment turnaround is about 10 seconds per truck; boom barrier lifts on a stable reading.
+- Typical weighment turnaround is about 10 seconds per truck; slip logs automatically on a stable reading.
 - Optional REST API and scheduled CSV export let sites pull records into existing software when needed.
 - No per-site software licence fee.
 - Sample weighment slip PDF on the landing page is currently a blank placeholder file.

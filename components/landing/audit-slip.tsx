@@ -1,18 +1,4 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Building02Icon,
-  Calendar03Icon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  CpuIcon,
-  DeliveryTruck01Icon,
-  Download04Icon,
-  FingerPrintIcon,
-  HardDriveIcon,
-  Invoice01Icon,
-  JusticeScale01Icon,
-  WeightScale01Icon,
-} from "@hugeicons/core-free-icons";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -27,6 +13,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { roughRect } from "@/lib/sketch";
 import { BADGE_TONES } from "./badge-tones";
+import { ICON_MAP } from "./icon-map";
 import { SketchBadge } from "./sketch-primitives";
 
 const NET_HACHURE = roughRect(2, 2, 196, 96, {
@@ -62,7 +49,7 @@ export function AuditSlip() {
             )}
           >
             <HugeiconsIcon
-              icon={Download04Icon}
+              icon={ICON_MAP.download}
               size={18}
               strokeWidth={1.75}
               data-icon="inline-start"
@@ -78,7 +65,7 @@ export function AuditSlip() {
             <CardHeader className="flex flex-col gap-[var(--space-md)] px-[var(--space-lg)] py-[var(--space-lg)] sm:grid sm:grid-cols-[1fr_auto] sm:items-start sm:px-[var(--space-xl)]">
               <div className="flex items-start gap-[var(--space-sm)]">
                 <HugeiconsIcon
-                  icon={Building02Icon}
+                  icon={ICON_MAP.plant}
                   size={22}
                   strokeWidth={1.75}
                   className="mt-1 shrink-0 text-[var(--color-accent)]"
@@ -98,7 +85,7 @@ export function AuditSlip() {
                 <div className="flex flex-wrap items-center gap-[var(--space-xs)]">
                   <span className="measured inline-flex items-center gap-[var(--space-2xs)] text-md font-medium text-[var(--color-ink)]">
                     <HugeiconsIcon
-                      icon={Invoice01Icon}
+                      icon={ICON_MAP.sampleSlip}
                       size={16}
                       strokeWidth={1.75}
                       className="text-[var(--color-muted)]"
@@ -108,7 +95,7 @@ export function AuditSlip() {
                   </span>
                   <SketchBadge seed={241} tone={BADGE_TONES.cool}>
                     <HugeiconsIcon
-                      icon={CpuIcon}
+                      icon={ICON_MAP.edgeGateway}
                       size={14}
                       strokeWidth={1.75}
                       data-icon="inline-start"
@@ -118,7 +105,7 @@ export function AuditSlip() {
                   </SketchBadge>
                   <SketchBadge seed={247} tone={BADGE_TONES.ok}>
                     <HugeiconsIcon
-                      icon={CheckmarkCircle02Icon}
+                      icon={ICON_MAP.verified}
                       size={14}
                       strokeWidth={1.75}
                       data-icon="inline-start"
@@ -131,7 +118,7 @@ export function AuditSlip() {
                   dateTime="2026-11-26T22:10:09"
                   className="measured inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]"
                 >
-                  <HugeiconsIcon icon={Clock01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+                  <HugeiconsIcon icon={ICON_MAP.recordedAt} size={14} strokeWidth={1.75} aria-hidden="true" />
                   Recorded Nov 26, 2026, 22:10
                 </time>
               </CardAction>
@@ -161,7 +148,7 @@ export function AuditSlip() {
                   <div className="relative z-10">
                     <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-cool)]">
                       <HugeiconsIcon
-                        icon={WeightScale01Icon}
+                        icon={ICON_MAP.net}
                         size={16}
                         strokeWidth={1.75}
                         aria-hidden="true"
@@ -180,7 +167,7 @@ export function AuditSlip() {
                 <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
                   <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
-                      icon={JusticeScale01Icon}
+                      icon={ICON_MAP.gross}
                       size={16}
                       strokeWidth={1.75}
                       aria-hidden="true"
@@ -198,7 +185,7 @@ export function AuditSlip() {
                 <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
                   <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
-                      icon={JusticeScale01Icon}
+                      icon={ICON_MAP.tare}
                       size={16}
                       strokeWidth={1.75}
                       aria-hidden="true"
@@ -220,7 +207,7 @@ export function AuditSlip() {
                 <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
                   <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
-                      icon={DeliveryTruck01Icon}
+                      icon={ICON_MAP.vehiclePlate}
                       size={16}
                       strokeWidth={1.75}
                       aria-hidden="true"
@@ -238,7 +225,7 @@ export function AuditSlip() {
                 <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
                   <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
-                      icon={Calendar03Icon}
+                      icon={ICON_MAP.scaleIn}
                       size={16}
                       strokeWidth={1.75}
                       aria-hidden="true"
@@ -256,7 +243,7 @@ export function AuditSlip() {
                 <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:px-[var(--space-xl)]">
                   <dt className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
-                      icon={Calendar03Icon}
+                      icon={ICON_MAP.scaleOut}
                       size={16}
                       strokeWidth={1.75}
                       aria-hidden="true"
@@ -276,7 +263,7 @@ export function AuditSlip() {
             <CardFooter className="flex flex-col items-start justify-between gap-[var(--space-xs)] border-t border-[var(--color-rule)] bg-[var(--color-paper-3)] px-[var(--space-lg)] py-[var(--space-md)] text-sm sm:flex-row sm:items-center sm:px-[var(--space-xl)]">
               <div className="flex min-w-0 flex-wrap items-center gap-[var(--space-xs)]">
                 <HugeiconsIcon
-                  icon={FingerPrintIcon}
+                  icon={ICON_MAP.signature}
                   size={16}
                   strokeWidth={1.75}
                   className="shrink-0 text-[var(--color-cool)]"
@@ -289,7 +276,7 @@ export function AuditSlip() {
               </div>
               <span className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
                 <HugeiconsIcon
-                  icon={HardDriveIcon}
+                  icon={ICON_MAP.localStorage}
                   size={14}
                   strokeWidth={1.75}
                   aria-hidden="true"

@@ -2,14 +2,6 @@
 
 import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  GitCompareIcon,
-  HelpCircleIcon,
-  Invoice01Icon,
-  Menu01Icon,
-  SentIcon,
-  Wrench01Icon,
-} from "@hugeicons/core-free-icons";
 import { cn } from "cn";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -20,13 +12,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ICON_MAP } from "./icon-map";
 import { MestoLogo } from "./mesto-logo";
 
 const NAV_LINKS = [
-  { href: "#how-it-works", label: "How it works", icon: GitCompareIcon },
-  { href: "#proof", label: "Sample slip", icon: Invoice01Icon },
-  { href: "#retrofit", label: "Retrofit", icon: Wrench01Icon },
-  { href: "#faq", label: "FAQ", icon: HelpCircleIcon },
+  { href: "#how-it-works", label: "How it works", icon: ICON_MAP.howItWorks },
+  { href: "#proof", label: "Sample slip", icon: ICON_MAP.sampleSlip },
+  { href: "#retrofit", label: "Retrofit", icon: ICON_MAP.retrofit },
+  { href: "#faq", label: "FAQ", icon: ICON_MAP.faq },
 ] as const;
 
 export function SiteHeader() {
@@ -66,7 +59,7 @@ export function SiteHeader() {
             )}
           >
             <HugeiconsIcon
-              icon={SentIcon}
+              icon={ICON_MAP.bookDemo}
               size={15}
               strokeWidth={1.75}
               data-icon="inline-start"
@@ -89,7 +82,7 @@ export function SiteHeader() {
               />
             }
           >
-            <HugeiconsIcon icon={Menu01Icon} size={20} strokeWidth={1.75} aria-hidden="true" />
+            <HugeiconsIcon icon={ICON_MAP.menu} size={20} strokeWidth={1.75} aria-hidden="true" />
           </SheetTrigger>
           <SheetContent
             side="right"
@@ -128,7 +121,7 @@ export function SiteHeader() {
                 )}
               >
                 <HugeiconsIcon
-                  icon={SentIcon}
+                  icon={ICON_MAP.bookDemo}
                   size={16}
                   strokeWidth={1.75}
                   data-icon="inline-start"

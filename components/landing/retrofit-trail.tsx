@@ -1,22 +1,8 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  CctvCameraIcon,
-  CheckmarkCircle02Icon,
-  Clock01Icon,
-  CloudOffIcon,
-  CpuIcon,
-  DeliveryTruck01Icon,
-  Invoice01Icon,
-  Location01Icon,
-  NetworkIcon,
-  PlugSocketIcon,
-  PrinterIcon,
-  Settings02Icon,
-  WifiOff01Icon,
-} from "@hugeicons/core-free-icons";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { BADGE_TONES } from "./badge-tones";
+import { ICON_MAP } from "./icon-map";
 import {
   FreehandCircleNumber,
   FreehandVerticalLine,
@@ -43,7 +29,7 @@ export function RetrofitTrail() {
           </div>
           <SketchBadge tone={BADGE_TONES.ok} seed={331} className="shrink-0">
             <HugeiconsIcon
-              icon={CloudOffIcon}
+              icon={ICON_MAP.noCloud}
               size={14}
               strokeWidth={1.75}
               data-icon="inline-start"
@@ -63,7 +49,7 @@ export function RetrofitTrail() {
               <div className="min-w-0 pt-1.5">
                 <h3 className="flex items-center gap-[var(--space-xs)] text-title font-medium text-[var(--color-ink)]">
                   <HugeiconsIcon
-                    icon={PlugSocketIcon}
+                    icon={ICON_MAP.hardwareFit}
                     size={20}
                     strokeWidth={1.75}
                     className="shrink-0 text-[var(--color-accent)]"
@@ -72,13 +58,13 @@ export function RetrofitTrail() {
                   <span>We survey and fit the hardware</span>
                 </h3>
                 <p className="mt-[var(--space-xs)] max-w-[56ch] text-md text-[var(--color-ink-2)]">
-                  We reuse your existing IP cameras or mount new ones, add a DIN-rail edge gateway
-                  and a boom barrier, and wire into your current indicator.
+                  We reuse your existing IP cameras or mount new ones, add a DIN-rail edge gateway,
+                  and wire into your current indicator.
                 </p>
                 <div className="mt-[var(--space-sm)] flex flex-wrap gap-[var(--space-xs)]">
                   <SketchBadge tone={BADGE_TONES.matcha} seed={367}>
                     <HugeiconsIcon
-                      icon={CctvCameraIcon}
+                      icon={ICON_MAP.cameras}
                       size={14}
                       strokeWidth={1.75}
                       data-icon="inline-start"
@@ -88,23 +74,13 @@ export function RetrofitTrail() {
                   </SketchBadge>
                   <SketchBadge tone={BADGE_TONES.cool} seed={373}>
                     <HugeiconsIcon
-                      icon={CpuIcon}
+                      icon={ICON_MAP.edgeGateway}
                       size={14}
                       strokeWidth={1.75}
                       data-icon="inline-start"
                       aria-hidden="true"
                     />
                     Edge gateway
-                  </SketchBadge>
-                  <SketchBadge tone={BADGE_TONES.cool} seed={379}>
-                    <HugeiconsIcon
-                      icon={DeliveryTruck01Icon}
-                      size={14}
-                      strokeWidth={1.75}
-                      data-icon="inline-start"
-                      aria-hidden="true"
-                    />
-                    Boom barrier
                   </SketchBadge>
                 </div>
               </div>
@@ -118,7 +94,7 @@ export function RetrofitTrail() {
               <div className="min-w-0 pt-1.5">
                 <h3 className="flex items-center gap-[var(--space-xs)] text-title font-medium text-[var(--color-ink)]">
                   <HugeiconsIcon
-                    icon={Settings02Icon}
+                    icon={ICON_MAP.calibrate}
                     size={20}
                     strokeWidth={1.75}
                     className="shrink-0 text-[var(--color-accent)]"
@@ -134,7 +110,7 @@ export function RetrofitTrail() {
                 <div className="mt-[var(--space-sm)] flex flex-wrap gap-[var(--space-xs)]">
                   <SketchBadge tone={BADGE_TONES.ok} seed={383}>
                     <HugeiconsIcon
-                      icon={WifiOff01Icon}
+                      icon={ICON_MAP.offline}
                       size={14}
                       strokeWidth={1.75}
                       data-icon="inline-start"
@@ -144,7 +120,7 @@ export function RetrofitTrail() {
                   </SketchBadge>
                   <SketchBadge tone={BADGE_TONES.ok} seed={389}>
                     <HugeiconsIcon
-                      icon={NetworkIcon}
+                      icon={ICON_MAP.lanNetwork}
                       size={14}
                       strokeWidth={1.75}
                       data-icon="inline-start"
@@ -163,7 +139,7 @@ export function RetrofitTrail() {
               <div className="min-w-0 pt-1.5">
                 <h3 className="flex items-center gap-[var(--space-xs)] text-title font-medium text-[var(--color-ink)]">
                   <HugeiconsIcon
-                    icon={PrinterIcon}
+                    icon={ICON_MAP.printSlip}
                     size={20}
                     strokeWidth={1.75}
                     className="shrink-0 text-[var(--color-accent)]"
@@ -172,7 +148,7 @@ export function RetrofitTrail() {
                   <span>Trucks weigh themselves</span>
                 </h3>
                 <p className="mt-[var(--space-xs)] max-w-[56ch] text-md text-[var(--color-ink-2)]">
-                  Drivers roll on, the barrier lifts on a stable reading, and the slip prints itself.
+                  Drivers roll on, the reading locks automatically, and the slip prints itself.
                 </p>
               </div>
             </li>
@@ -184,13 +160,18 @@ export function RetrofitTrail() {
           >
             <CardHeader className="items-center px-[var(--space-lg)] py-[var(--space-md)]">
               <CardTitle className="measured inline-flex items-center gap-[var(--space-2xs)] font-normal text-xs text-[var(--color-muted)]">
-                <HugeiconsIcon icon={Invoice01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+                <HugeiconsIcon
+                  icon={ICON_MAP.sampleSlip}
+                  size={14}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 Slip #20481
               </CardTitle>
               <CardAction>
                 <SketchBadge tone={BADGE_TONES.ok} seed={397}>
                   <HugeiconsIcon
-                    icon={CheckmarkCircle02Icon}
+                    icon={ICON_MAP.confirmed}
                     size={13}
                     strokeWidth={1.75}
                     data-icon="inline-start"
@@ -204,19 +185,43 @@ export function RetrofitTrail() {
             <CardContent className="px-[var(--space-lg)] py-[var(--space-lg)]">
               <dl className="grid grid-cols-1 gap-[var(--space-sm)] sm:grid-cols-3 sm:gap-[var(--space-md)]">
                 <div>
-                  <dt className="text-xs text-[var(--color-muted)]">Gross</dt>
+                  <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                    <HugeiconsIcon
+                      icon={ICON_MAP.gross}
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    Gross
+                  </dt>
                   <dd className="measured mt-[var(--space-3xs)] text-lg font-medium text-[var(--color-ink)]">
                     32,440&nbsp;kg
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[var(--color-muted)]">Tare</dt>
+                  <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
+                    <HugeiconsIcon
+                      icon={ICON_MAP.tare}
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    Tare
+                  </dt>
                   <dd className="measured mt-[var(--space-3xs)] text-lg font-medium text-[var(--color-ink)]">
                     6,700&nbsp;kg
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[var(--color-cool)]">Net</dt>
+                  <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-cool)]">
+                    <HugeiconsIcon
+                      icon={ICON_MAP.net}
+                      size={13}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                    Net
+                  </dt>
                   <dd className="measured mt-[var(--space-3xs)] text-lg font-medium text-[var(--color-cool)]">
                     25,740&nbsp;kg
                   </dd>
@@ -228,7 +233,7 @@ export function RetrofitTrail() {
               <div>
                 <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
                   <HugeiconsIcon
-                    icon={Clock01Icon}
+                    icon={ICON_MAP.inTime}
                     size={13}
                     strokeWidth={1.75}
                     aria-hidden="true"
@@ -242,7 +247,7 @@ export function RetrofitTrail() {
               <div>
                 <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
                   <HugeiconsIcon
-                    icon={Clock01Icon}
+                    icon={ICON_MAP.outTime}
                     size={13}
                     strokeWidth={1.75}
                     aria-hidden="true"
@@ -256,7 +261,7 @@ export function RetrofitTrail() {
               <div>
                 <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
                   <HugeiconsIcon
-                    icon={Location01Icon}
+                    icon={ICON_MAP.inCenter}
                     size={13}
                     strokeWidth={1.75}
                     aria-hidden="true"
@@ -270,7 +275,7 @@ export function RetrofitTrail() {
               <div>
                 <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs text-[var(--color-muted)]">
                   <HugeiconsIcon
-                    icon={Location01Icon}
+                    icon={ICON_MAP.outCenter}
                     size={13}
                     strokeWidth={1.75}
                     aria-hidden="true"

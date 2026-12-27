@@ -1,31 +1,23 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  GitCompareIcon,
-  HelpCircleIcon,
-  Invoice01Icon,
-  Layers01Icon,
-  SentIcon,
-  WifiOff01Icon,
-  Wrench01Icon,
-} from "@hugeicons/core-free-icons";
 import { Separator } from "@/components/ui/separator";
+import { ICON_MAP } from "./icon-map";
 import { MestoLogo } from "./mesto-logo";
 
 const COLUMNS = [
   {
     title: "Product",
     links: [
-      { label: "How it works", href: "#how-it-works", icon: GitCompareIcon },
-      { label: "Sample slip", href: "#proof", icon: Invoice01Icon },
-      { label: "Retrofit", href: "#retrofit", icon: Wrench01Icon },
+      { label: "How it works", href: "#how-it-works", icon: ICON_MAP.howItWorks },
+      { label: "Sample slip", href: "#proof", icon: ICON_MAP.sampleSlip },
+      { label: "Retrofit", href: "#retrofit", icon: ICON_MAP.retrofit },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "Yard features", href: "#features", icon: Layers01Icon },
-      { label: "FAQ", href: "#faq", icon: HelpCircleIcon },
-      { label: "Book a demo", href: "#contact", icon: SentIcon },
+      { label: "Yard features", href: "#features", icon: ICON_MAP.yardFeatures },
+      { label: "FAQ", href: "#faq", icon: ICON_MAP.faq },
+      { label: "Book a demo", href: "#contact", icon: ICON_MAP.bookDemo },
     ],
   },
 ] as const;
@@ -73,7 +65,7 @@ export function SiteFooter() {
       <div className="site-container flex flex-col items-start justify-between gap-[var(--space-xs)] py-[var(--space-lg)] text-sm text-[var(--color-muted)] sm:flex-row sm:items-center">
         <span>© 2026 Mesto Automations</span>
         <span className="inline-flex items-center gap-[var(--space-xs)]">
-          <HugeiconsIcon icon={WifiOff01Icon} size={15} strokeWidth={1.75} aria-hidden="true" />
+          <HugeiconsIcon icon={ICON_MAP.offline} size={15} strokeWidth={1.75} aria-hidden="true" />
           <span>Offline-ready weighbridge systems</span>
         </span>
       </div>

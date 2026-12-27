@@ -4,14 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Alert01Icon,
-  Call02Icon,
-  CheckmarkCircle02Icon,
-  Mail01Icon,
-  Message01Icon,
-  SentIcon,
-} from "@hugeicons/core-free-icons";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -26,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { demoSchema, type DemoFormValues } from "@/lib/demo-schema";
+import { ICON_MAP } from "./icon-map";
 
 export function PilotForm() {
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
@@ -94,7 +87,7 @@ export function PilotForm() {
         <CardContent className="p-0" role="status">
           <div className="flex items-center gap-[var(--space-xs)] text-md font-medium text-[var(--color-ok)]">
             <HugeiconsIcon
-              icon={CheckmarkCircle02Icon}
+              icon={ICON_MAP.confirmed}
               size={22}
               strokeWidth={1.75}
               aria-hidden="true"
@@ -117,7 +110,7 @@ export function PilotForm() {
             className="mt-[var(--space-md)] min-h-12 bg-[var(--color-paper-2)] px-6 text-base"
           >
             <HugeiconsIcon
-              icon={SentIcon}
+              icon={ICON_MAP.bookDemo}
               size={16}
               strokeWidth={1.75}
               data-icon="inline-start"
@@ -142,7 +135,7 @@ export function PilotForm() {
             >
               <FieldLabel htmlFor="demo-email" className="text-[var(--color-ink)]">
                 <HugeiconsIcon
-                  icon={Mail01Icon}
+                  icon={ICON_MAP.email}
                   size={16}
                   strokeWidth={1.75}
                   className="text-[var(--color-accent)]"
@@ -181,7 +174,7 @@ export function PilotForm() {
             >
               <FieldLabel htmlFor="demo-phone" className="text-[var(--color-ink)]">
                 <HugeiconsIcon
-                  icon={Call02Icon}
+                  icon={ICON_MAP.phone}
                   size={16}
                   strokeWidth={1.75}
                   className="text-[var(--color-accent)]"
@@ -220,7 +213,7 @@ export function PilotForm() {
           >
             <FieldLabel htmlFor="demo-query" className="text-[var(--color-ink)]">
               <HugeiconsIcon
-                icon={Message01Icon}
+                icon={ICON_MAP.query}
                 size={16}
                 strokeWidth={1.75}
                 className="text-[var(--color-accent)]"
@@ -256,7 +249,7 @@ export function PilotForm() {
               className="border-[var(--color-error)]/40 bg-[var(--color-bad-soft)] px-4 py-3"
             >
               <HugeiconsIcon
-                icon={Alert01Icon}
+                icon={ICON_MAP.error}
                 size={18}
                 strokeWidth={1.75}
                 aria-hidden="true"
@@ -280,7 +273,7 @@ export function PilotForm() {
               ) : (
                 <>
                   <HugeiconsIcon
-                    icon={SentIcon}
+                    icon={ICON_MAP.bookDemo}
                     size={16}
                     strokeWidth={1.75}
                     data-icon="inline-start"

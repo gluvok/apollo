@@ -1,20 +1,9 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Camera01Icon,
-  CctvCameraIcon,
-  CheckmarkCircle02Icon,
-  CloudOffIcon,
-  DatabaseSyncIcon,
-  HardDriveIcon,
-  Invoice01Icon,
-  NetworkIcon,
-  PlugSocketIcon,
-  WifiOff01Icon,
-} from "@hugeicons/core-free-icons";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { roughLine, roughRect } from "@/lib/sketch";
 import { BADGE_TONES } from "./badge-tones";
+import { ICON_MAP } from "./icon-map";
 import { SketchBadge } from "./sketch-primitives";
 
 const OFFLINE_LOG = [
@@ -22,8 +11,8 @@ const OFFLINE_LOG = [
     label: "Internet down",
     state: "Weighing continues",
     tone: BADGE_TONES.ok,
-    icon: CloudOffIcon,
-    badgeIcon: CheckmarkCircle02Icon,
+    icon: ICON_MAP.noCloud,
+    badgeIcon: ICON_MAP.confirmed,
     seed: 431,
   },
   {
@@ -31,16 +20,16 @@ const OFFLINE_LOG = [
     state: "1,284",
     tone: BADGE_TONES.cool,
     mono: true,
-    icon: HardDriveIcon,
-    badgeIcon: Invoice01Icon,
+    icon: ICON_MAP.localStorage,
+    badgeIcon: ICON_MAP.sampleSlip,
     seed: 433,
   },
   {
     label: "Multi-bridge LAN",
     state: "Synced locally",
     tone: BADGE_TONES.matcha,
-    icon: NetworkIcon,
-    badgeIcon: DatabaseSyncIcon,
+    icon: ICON_MAP.lanNetwork,
+    badgeIcon: ICON_MAP.lanSync,
     seed: 439,
   },
 ] as const;
@@ -81,9 +70,9 @@ const LAN_TOPOLOGY = {
 };
 
 const HARDWARE_ITEMS = [
-  { label: "Existing platform, load cells, and indicator stay in place", icon: PlugSocketIcon },
-  { label: "Existing RTSP or ONVIF IP cameras reused directly", icon: CctvCameraIcon },
-  { label: "Add new ANPR angles only where your yard needs coverage", icon: Camera01Icon },
+  { label: "Existing platform, load cells, and indicator stay in place", icon: ICON_MAP.existingPlatform },
+  { label: "Existing RTSP or ONVIF IP cameras reused directly", icon: ICON_MAP.cameras },
+  { label: "Add new ANPR angles only where your yard needs coverage", icon: ICON_MAP.newCameraAngle },
 ] as const;
 
 const CAMERA_TOPOLOGY = {
@@ -137,7 +126,7 @@ export function YardCapabilities() {
             <CardHeader className="p-0">
               <CardTitle className="flex items-center gap-[var(--space-xs)] font-[family-name:var(--font-display)] text-[length:var(--text-title)] font-semibold text-[var(--color-ink)]">
                 <HugeiconsIcon
-                  icon={WifiOff01Icon}
+                  icon={ICON_MAP.offline}
                   size={22}
                   strokeWidth={1.75}
                   className="shrink-0 text-[var(--color-accent)]"
@@ -292,7 +281,7 @@ export function YardCapabilities() {
             <CardHeader className="p-0">
               <CardTitle className="flex items-center gap-[var(--space-xs)] font-[family-name:var(--font-display)] text-[length:var(--text-title)] font-semibold text-[var(--color-ink)]">
                 <HugeiconsIcon
-                  icon={CctvCameraIcon}
+                  icon={ICON_MAP.cameras}
                   size={22}
                   strokeWidth={1.75}
                   className="shrink-0 text-[var(--color-accent)]"

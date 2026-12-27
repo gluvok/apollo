@@ -4,21 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Alert02Icon,
-  BarcodeScanIcon,
-  CctvCameraIcon,
-  CheckmarkCircle02Icon,
-  DeliveryTruck01Icon,
-  HardDriveIcon,
-  JusticeScale01Icon,
-  PauseIcon,
-  PlayIcon,
-  SecurityCheckIcon,
-  Tick02Icon,
-  WeightScale01Icon,
-  WifiOff01Icon,
-} from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -30,11 +15,14 @@ import {
   type RoughSvgPath,
 } from "@/lib/sketch";
 import { BADGE_TONES } from "./badge-tones";
+import { ICON_MAP } from "./icon-map";
 import { SketchBadge } from "./sketch-primitives";
 
 gsap.registerPlugin(useGSAP);
 
 const PLATE = "DL1LAV0581";
+const IN_TIME = "21:25";
+const OUT_TIME = "22:10";
 const TARE_KG = 3550;
 const GROSS_KG = 6750;
 const NET_KG = GROSS_KG - TARE_KG;
@@ -64,7 +52,7 @@ const EVENT_LOG = [
     id: "anpr",
     time: "21:25:04",
     channel: "ANPR",
-    icon: CctvCameraIcon,
+    icon: ICON_MAP.cameras,
     message: "Existing or new IP cameras locked DL1LAV0581",
     tone: "cool",
     activeOn: ["arriving", "tare"] as PhaseState[],
@@ -73,7 +61,7 @@ const EVENT_LOG = [
     id: "safety",
     time: "22:10:02",
     channel: "Zone 01",
-    icon: Alert02Icon,
+    icon: ICON_MAP.warning,
     message: "Hold triggered while person cleared deck",
     tone: "person",
     activeOn: ["loading", "hold"] as PhaseState[],
@@ -82,7 +70,7 @@ const EVENT_LOG = [
     id: "erp",
     time: "22:10:09",
     channel: "Ledger",
-    icon: HardDriveIcon,
+    icon: ICON_MAP.localStorage,
     message: "Signed slip #3 saved offline on local LAN",
     tone: "ok",
     activeOn: ["gross", "synced"] as PhaseState[],
@@ -122,13 +110,6 @@ const SKETCH = {
     fill: "var(--color-paper-2)",
     fillStyle: "solid",
     seed: 5,
-  }),
-  hub: roughRect(-34, 0, 68, 36, {
-    stroke: "var(--color-ink-2)",
-    strokeWidth: 1.4,
-    fill: "var(--color-paper-2)",
-    fillStyle: "solid",
-    seed: 6,
   }),
   mastLeft: roughLine(62, 84, 62, 248, { stroke: "var(--color-ink-2)", strokeWidth: 3, seed: 7 }),
   armLeft: roughLine(62, 92, 106, 102, { stroke: "var(--color-ink-2)", strokeWidth: 2.5, seed: 8 }),
@@ -248,6 +229,8 @@ export function WeighbridgeDiagram() {
   const rootRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const [plate, setPlate] = useState(PLATE);
+  const [inTime, setInTime] = useState(IN_TIME);
+  const [outTime, setOutTime] = useState(OUT_TIME);
   const [tare, setTare] = useState(formatKg(TARE_KG));
   const [gross, setGross] = useState(formatKg(GROSS_KG));
   const [net, setNet] = useState(formatKg(NET_KG));
@@ -304,6 +287,8 @@ export function WeighbridgeDiagram() {
     gsap.set("#wbExitGreen", { opacity: 1 });
     gsap.set("#wbExitRed", { opacity: 0.2 });
     setPlate(PLATE);
+    setInTime(IN_TIME);
+    setOutTime(OUT_TIME);
     setTare(formatKg(TARE_KG));
     setGross(formatKg(GROSS_KG));
     setNet(formatKg(NET_KG));
@@ -320,7 +305,7 @@ export function WeighbridgeDiagram() {
 
       const tl = gsap.timeline({
         repeat: -1,
-        repeatDelay: 1.2,
+        repeatDelay: 0.7,
         defaults: { ease: "power2.inOut" },
       });
       timelineRef.current = tl;
@@ -367,6 +352,8 @@ export function WeighbridgeDiagram() {
       tl.call(() => {
         setPhase("arriving");
         setPlate("Scanning");
+        setInTime("Pending");
+        setOutTime("Pending");
         setTare("Pending");
         setGross("Pending");
         setNet("Pending");
@@ -382,7 +369,10 @@ export function WeighbridgeDiagram() {
       tl.to("#wbEntryGreen", { opacity: 0.2, duration: 0.18 }, 2.6);
       tl.to("#wbEntryRed", { opacity: 1, duration: 0.18 }, 2.6);
 
-      tl.call(() => setPhase("tare"), [], 3.0);
+      tl.call(() => {
+        setPhase("tare");
+        setInTime(IN_TIME);
+      }, [], 3.0);
       tl.set("#wbReticle", { x: 484, y: 196, scale: 1.15 }, 3.0);
       tl.to("#wbScanBeam", { opacity: 0.26, duration: 0.22 }, 3.0);
       tl.to("#wbScanBeam", { opacity: 0, duration: 0.25 }, 4.2);
@@ -417,7 +407,10 @@ export function WeighbridgeDiagram() {
       tl.to("#wbSafetyBox", { opacity: 0, duration: 0.22 }, 15.9);
       tl.to("#wbPerson", { opacity: 0, duration: 0.3 }, 16.4);
 
-      tl.call(() => setPhase("gross"), [], 17.2);
+      tl.call(() => {
+        setPhase("gross");
+        setOutTime(OUT_TIME);
+      }, [], 17.2);
       tl.set("#wbReticle", { x: 228, y: 196, scale: 1.15 }, 17.2);
       tl.to("#wbReticle", { opacity: 1, scale: 1, duration: 0.28 }, 17.4);
       tl.to(["#wbShutterLeft", "#wbShutterRight"], { opacity: 0.24, duration: 0.12 }, 17.6);
@@ -428,12 +421,12 @@ export function WeighbridgeDiagram() {
       tl.fromTo(
         "#wbPacket",
         { opacity: 1, x: 0, y: 0 },
-        { opacity: 1, x: 0, y: -158, duration: 0.45, ease: "power1.inOut" },
+        { opacity: 1, x: 0, y: -186, duration: 0.45, ease: "power1.inOut" },
         21.0,
       );
       tl.to(
         "#wbPacket",
-        { x: 470, y: -158, opacity: 0, duration: 0.65, ease: "power2.out" },
+        { x: 434, y: -186, opacity: 0, duration: 0.65, ease: "power2.out" },
         21.45,
       );
       tl.to("#wbErpNode", { stroke: "var(--color-ok)", duration: 0.25 }, 22.05);
@@ -446,6 +439,7 @@ export function WeighbridgeDiagram() {
       tl.to(".wb-wheel", { rotation: "+=700", duration: 2.2, ease: "power2.in" }, 24.5);
       tl.to(".wb-cell-active", { opacity: 0.12, fill: "var(--color-cool)", duration: 0.2 }, 26.7);
 
+      tl.timeScale(1.5);
       tl.seek(22.3);
     },
     { scope: rootRef, dependencies: [reducedMotion] },
@@ -471,7 +465,7 @@ export function WeighbridgeDiagram() {
         <CardHeader className="flex flex-row flex-nowrap items-center justify-between gap-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-sm)]">
           <div className="flex min-w-0 items-center gap-[var(--space-xs)]">
             <HugeiconsIcon
-              icon={DeliveryTruck01Icon}
+              icon={ICON_MAP.vehicleLane}
               size={18}
               strokeWidth={1.75}
               className="shrink-0 text-[var(--color-accent)]"
@@ -495,10 +489,10 @@ export function WeighbridgeDiagram() {
               <HugeiconsIcon
                 icon={
                   status.tone === "person"
-                    ? SecurityCheckIcon
+                    ? ICON_MAP.security
                     : status.tone === "ok"
-                      ? CheckmarkCircle02Icon
-                      : WifiOff01Icon
+                      ? ICON_MAP.confirmed
+                      : ICON_MAP.offline
                 }
                 size={13}
                 strokeWidth={1.75}
@@ -519,7 +513,7 @@ export function WeighbridgeDiagram() {
               className="min-h-11 min-w-11 shrink-0 bg-[var(--color-paper)] px-3 text-sm"
             >
               <HugeiconsIcon
-                icon={userPaused ? PlayIcon : PauseIcon}
+                icon={userPaused ? ICON_MAP.play : ICON_MAP.pause}
                 size={14}
                 strokeWidth={1.75}
                 data-icon="inline-start"
@@ -538,7 +532,7 @@ export function WeighbridgeDiagram() {
             viewBox="0 0 720 296"
             className="block h-auto w-full"
             role="img"
-            aria-label="Weighbridge telemetry system diagram: an empty truck enters from the left for tare weight, leaves to load, returns loaded from the right where a person triggers a hold before clearing, then gross and net weights route through the RPi-4B hub to the offline local LAN ledger."
+            aria-label="Weighbridge telemetry system diagram: an empty truck enters from the IN gate on the left for tare weight, leaves to load, returns loaded from the right where a person triggers a hold before clearing, then gross and net weights route to the offline local LAN ledger before exit at the OUT gate."
           >
           <g stroke="var(--color-rule)" strokeOpacity="0.65" strokeWidth="0.75">
             {[64, 128, 192, 248].map((y) => (
@@ -550,13 +544,13 @@ export function WeighbridgeDiagram() {
           </g>
 
           <path
-            d="M 102 204 L 102 46 L 572 46"
+            d="M 138 232 L 138 46 L 572 46"
             fill="none"
             stroke="var(--color-rule-2)"
             strokeWidth="1.5"
             strokeDasharray="4 4"
           />
-          <circle id="wbPacket" cx="102" cy="204" r="5" fill="var(--color-cool)" opacity="0" />
+          <circle id="wbPacket" cx="138" cy="232" r="5" fill="var(--color-cool)" opacity="0" />
 
           <g transform="translate(572, 24)">
             <rect
@@ -666,40 +660,38 @@ export function WeighbridgeDiagram() {
           </g>
 
           <g transform="translate(88, 184)">
+            <text
+              x="7"
+              y="-8"
+              textAnchor="middle"
+              fill="var(--color-ink-2)"
+              fontSize="11"
+              fontFamily="var(--font-outlier)"
+              fontWeight="600"
+            >
+              IN
+            </text>
             <rect x="0" y="0" width="14" height="32" rx="3" fill="var(--color-paper-2)" stroke="var(--color-ink-2)" />
             <circle id="wbEntryRed" cx="7" cy="10" r="3.5" fill="var(--color-bad)" opacity="0.2" />
             <circle id="wbEntryGreen" cx="7" cy="22" r="3.5" fill="var(--color-ok)" opacity="1" />
             <line x1="7" y1="32" x2="7" y2="64" stroke="var(--color-ink-2)" strokeWidth="2" />
           </g>
           <g transform="translate(646, 184)">
+            <text
+              x="7"
+              y="-8"
+              textAnchor="middle"
+              fill="var(--color-ink-2)"
+              fontSize="11"
+              fontFamily="var(--font-outlier)"
+              fontWeight="600"
+            >
+              OUT
+            </text>
             <rect x="0" y="0" width="14" height="32" rx="3" fill="var(--color-paper-2)" stroke="var(--color-ink-2)" />
             <circle id="wbExitRed" cx="7" cy="10" r="3.5" fill="var(--color-bad)" opacity="1" />
             <circle id="wbExitGreen" cx="7" cy="22" r="3.5" fill="var(--color-ok)" opacity="0.2" />
             <line x1="7" y1="32" x2="7" y2="64" stroke="var(--color-ink-2)" strokeWidth="2" />
-          </g>
-
-          <g transform="translate(102, 204)">
-            <RoughPaths paths={SKETCH.hub} />
-            <text
-              x="0"
-              y="16"
-              textAnchor="middle"
-              fill="var(--color-ink)"
-              fontSize="11.5"
-              fontFamily="var(--font-outlier)"
-            >
-              RPi-4B
-            </text>
-            <text
-              x="0"
-              y="29"
-              textAnchor="middle"
-              fill="var(--color-muted)"
-              fontSize="9.5"
-              fontFamily="var(--font-outlier)"
-            >
-              TX/RX
-            </text>
           </g>
 
           <RoughPaths paths={SKETCH.runway} />
@@ -835,10 +827,10 @@ export function WeighbridgeDiagram() {
 
       <Separator />
 
-      <dl className="grid grid-cols-2 gap-x-[var(--space-md)] gap-y-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-md)] sm:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-[var(--space-md)] gap-y-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-md)] sm:grid-cols-3">
         <div className="min-w-0">
           <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
-            <HugeiconsIcon icon={BarcodeScanIcon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <HugeiconsIcon icon={ICON_MAP.vehiclePlate} size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>Vehicle</span>
           </dt>
           <dd className="measured mt-[var(--space-3xs)] truncate text-md font-medium text-[var(--color-ink)]">
@@ -847,7 +839,25 @@ export function WeighbridgeDiagram() {
         </div>
         <div className="min-w-0">
           <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
-            <HugeiconsIcon icon={JusticeScale01Icon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <HugeiconsIcon icon={ICON_MAP.inTime} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>In</span>
+          </dt>
+          <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-ink)]">
+            {inTime}
+          </dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
+            <HugeiconsIcon icon={ICON_MAP.outTime} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <span>Out</span>
+          </dt>
+          <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-ink)]">
+            {outTime}
+          </dd>
+        </div>
+        <div className="min-w-0">
+          <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
+            <HugeiconsIcon icon={ICON_MAP.tare} size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>Tare</span>
           </dt>
           <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-ink)]">
@@ -856,7 +866,7 @@ export function WeighbridgeDiagram() {
         </div>
         <div className="min-w-0">
           <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-muted)]">
-            <HugeiconsIcon icon={JusticeScale01Icon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <HugeiconsIcon icon={ICON_MAP.gross} size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>Gross</span>
           </dt>
           <dd className="measured mt-[var(--space-3xs)] text-md font-medium text-[var(--color-ink)]">
@@ -865,13 +875,13 @@ export function WeighbridgeDiagram() {
         </div>
         <div className="min-w-0">
           <dt className="inline-flex items-center gap-[var(--space-2xs)] text-xs font-normal text-[var(--color-cool)]">
-            <HugeiconsIcon icon={WeightScale01Icon} size={13} strokeWidth={1.75} aria-hidden="true" />
+            <HugeiconsIcon icon={ICON_MAP.net} size={13} strokeWidth={1.75} aria-hidden="true" />
             <span>Net weight</span>
           </dt>
-          <dd className="measured mt-[var(--space-3xs)] inline-flex items-center gap-[var(--space-2xs)] text-md font-medium text-[var(--color-cool)]">
+          <dd className="measured mt-[var(--space-3xs)] flex items-center gap-[var(--space-2xs)] text-md font-medium text-[var(--color-cool)]">
             <span>{net}</span>
             {net !== "Pending" ? (
-              <HugeiconsIcon icon={Tick02Icon} size={14} strokeWidth={2} aria-hidden="true" />
+              <HugeiconsIcon icon={ICON_MAP.check} size={14} strokeWidth={2} aria-hidden="true" />
             ) : null}
           </dd>
         </div>

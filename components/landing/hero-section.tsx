@@ -1,7 +1,7 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { GitCompareIcon, SentIcon } from "@hugeicons/core-free-icons";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { ICON_MAP } from "./icon-map";
 import { FreehandArrow } from "./sketch-primitives";
 import { WeighbridgeDiagram } from "./weighbridge-diagram";
 
@@ -27,7 +27,7 @@ export function HeroSection() {
               )}
             >
               <HugeiconsIcon
-                icon={SentIcon}
+                icon={ICON_MAP.bookDemo}
                 size={17}
                 strokeWidth={1.75}
                 data-icon="inline-start"
@@ -43,7 +43,7 @@ export function HeroSection() {
               )}
             >
               <HugeiconsIcon
-                icon={GitCompareIcon}
+                icon={ICON_MAP.howItWorks}
                 size={17}
                 strokeWidth={1.75}
                 data-icon="inline-start"

@@ -1,18 +1,13 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  CctvCameraIcon,
-  Clock01Icon,
-  ShieldCheckIcon,
-  WifiOff01Icon,
-} from "@hugeicons/core-free-icons";
+import { ICON_MAP } from "./icon-map";
 import { PilotForm } from "./pilot-form";
 import { FreehandArrow } from "./sketch-primitives";
 
 const TERMS = [
-  { label: "OIML R76 legal metrology", icon: ShieldCheckIcon },
-  { label: "Reuses existing IP cameras", icon: CctvCameraIcon },
-  { label: "Works offline on 1 bridge or LAN", icon: WifiOff01Icon },
-  { label: "4-hour non-intrusive retrofit", icon: Clock01Icon },
+  { label: "OIML R76 legal metrology", icon: ICON_MAP.metrology },
+  { label: "Reuses existing IP cameras", icon: ICON_MAP.cameras },
+  { label: "Works offline on 1 bridge or LAN", icon: ICON_MAP.offline },
+  { label: "4-hour non-intrusive retrofit", icon: ICON_MAP.retrofitDuration },
 ] as const;
 
 export function PilotSection() {
