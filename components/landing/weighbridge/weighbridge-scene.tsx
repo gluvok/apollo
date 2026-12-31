@@ -122,10 +122,10 @@ export function WeighbridgeScene() {
             stroke="var(--color-rule-2)"
             strokeWidth="1.4"
           />
-          <text x="62" y="19" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontFamily="var(--font-display)" fontWeight="600">
+          <text className="max-sm:translate-y-[10px] max-sm:text-[20px]" x="62" y="19" textAnchor="middle" fill="var(--color-ink)" fontSize="12.5" fontFamily="var(--font-display)" fontWeight="600">
             LAN ledger
           </text>
-          <text x="62" y="34" textAnchor="middle" fill="var(--color-cool)" fontSize="10" fontFamily="var(--font-outlier)">
+          <text className="max-sm:hidden" x="62" y="34" textAnchor="middle" fill="var(--color-cool)" fontSize="10" fontFamily="var(--font-outlier)">
             Offline + SHA-256
           </text>
         </g>
@@ -134,7 +134,7 @@ export function WeighbridgeScene() {
           <RoughPaths paths={SKETCH.mastLeft} />
           <RoughPaths paths={SKETCH.armLeft} />
           <rect x="98" y="96" width="24" height="10" rx="2" transform="rotate(18 110 101)" fill="var(--color-paper-2)" stroke="var(--color-cool)" strokeWidth="1.25" />
-          <text x="62" y="74" textAnchor="middle" fill="var(--color-ink-2)" fontSize="12" fontFamily="var(--font-body)" fontWeight="500">
+          <text className="max-sm:text-[22px]" x="62" y="74" textAnchor="middle" fill="var(--color-ink-2)" fontSize="12" fontFamily="var(--font-body)" fontWeight="500">
             ANPR rear
           </text>
           <polygon id="wbShutterLeft" points="120,106 196,242 292,242" fill="var(--color-cool)" opacity="0" />
@@ -144,7 +144,7 @@ export function WeighbridgeScene() {
           <RoughPaths paths={SKETCH.mastRight} />
           <RoughPaths paths={SKETCH.armRight} />
           <rect x="502" y="100" width="26" height="10" rx="2" transform="rotate(-20 515 105)" fill="var(--color-paper-2)" stroke="var(--color-cool)" strokeWidth="1.25" />
-          <text x="570" y="88" textAnchor="middle" fill="var(--color-ink-2)" fontSize="12" fontFamily="var(--font-body)" fontWeight="500">
+          <text className="max-sm:-translate-x-[16px] max-sm:text-[22px]" x="570" y="88" textAnchor="middle" fill="var(--color-ink-2)" fontSize="12" fontFamily="var(--font-body)" fontWeight="500">
             ANPR front
           </text>
           <polygon id="wbScanBeam" points="508,110 434,242 508,242" fill="var(--color-cool)" opacity="0" />
@@ -152,7 +152,7 @@ export function WeighbridgeScene() {
         </g>
 
         <g transform="translate(88, 184)">
-          <text x="7" y="-8" textAnchor="middle" fill="var(--color-ink-2)" fontSize="11" fontFamily="var(--font-outlier)" fontWeight="600">
+          <text className="max-sm:text-[22px]" x="7" y="-8" textAnchor="middle" fill="var(--color-ink-2)" fontSize="11" fontFamily="var(--font-outlier)" fontWeight="600">
             IN
           </text>
           <rect x="0" y="0" width="14" height="32" rx="3" fill="var(--color-paper-2)" stroke="var(--color-rule-2)" strokeWidth="1.1" />
@@ -161,7 +161,7 @@ export function WeighbridgeScene() {
           <line x1="7" y1="32" x2="7" y2="64" stroke="var(--color-rule-2)" strokeWidth="1.6" />
         </g>
         <g transform="translate(646, 184)">
-          <text x="7" y="-8" textAnchor="middle" fill="var(--color-ink-2)" fontSize="11" fontFamily="var(--font-outlier)" fontWeight="600">
+          <text className="max-sm:text-[22px]" x="7" y="-8" textAnchor="middle" fill="var(--color-ink-2)" fontSize="11" fontFamily="var(--font-outlier)" fontWeight="600">
             OUT
           </text>
           <rect x="0" y="0" width="14" height="32" rx="3" fill="var(--color-paper-2)" stroke="var(--color-rule-2)" strokeWidth="1.1" />
@@ -180,7 +180,7 @@ export function WeighbridgeScene() {
           <g key={cell.id} transform={`translate(${cell.x}, 243)`}>
             <RoughPaths paths={cell.paths} />
             <rect className="wb-cell-active" x="-7" y="4" width="14" height="8" rx="1" fill="var(--color-cool)" opacity="0.15" />
-            <text x="0" y="38" textAnchor="middle" fill="var(--color-ink-2)" fontSize="11" fontFamily="var(--font-outlier)">
+            <text className="max-sm:text-[22px]" x="0" y="38" textAnchor="middle" fill="var(--color-ink-2)" fontSize="11" fontFamily="var(--font-outlier)">
               {cell.label}
             </text>
           </g>
@@ -190,8 +190,8 @@ export function WeighbridgeScene() {
 
         <g id="wbReticle" transform="translate(484, 196)" opacity="0">
           <rect x="-24" y="-14" width="48" height="26" rx="3" fill="none" stroke="var(--color-cool)" strokeWidth="1.4" strokeDasharray="4 3" />
-          <rect x="-46" y="-48" width="92" height="22" rx="4" fill="var(--color-paper-2)" stroke="var(--color-cool)" strokeWidth="1.2" />
-          <text x="0" y="-33" textAnchor="middle" fill="var(--color-cool)" fontSize="11" fontFamily="var(--font-outlier)">
+          <rect className="max-sm:hidden" x="-46" y="-48" width="92" height="22" rx="4" fill="var(--color-paper-2)" stroke="var(--color-cool)" strokeWidth="1.2" />
+          <text className="max-sm:hidden" x="0" y="-33" textAnchor="middle" fill="var(--color-cool)" fontSize="11" fontFamily="var(--font-outlier)">
             {PLATE}
           </text>
         </g>
@@ -204,8 +204,8 @@ export function WeighbridgeScene() {
             <line x1="18" y1="43" x2="19" y2="66" stroke="var(--color-person)" strokeWidth="4" strokeLinecap="round" />
             <g id="wbSafetyBox" opacity="0">
               <rect x="-6" y="-4" width="40" height="74" rx="3" fill="none" stroke="var(--color-person)" strokeWidth="1.25" strokeDasharray="4 3" />
-              <rect x="-26" y="-28" width="80" height="20" rx="4" fill="var(--color-person)" />
-              <text x="14" y="-14" textAnchor="middle" fill="var(--color-paper-2)" fontSize="11" fontFamily="var(--font-body)" fontWeight="500">
+              <rect className="max-sm:hidden" x="-26" y="-28" width="80" height="20" rx="4" fill="var(--color-person)" />
+              <text className="max-sm:hidden" x="14" y="-14" textAnchor="middle" fill="var(--color-paper-2)" fontSize="11" fontFamily="var(--font-body)" fontWeight="500">
                 Hold zone
               </text>
             </g>

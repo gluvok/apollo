@@ -39,7 +39,7 @@ export function SampleSlipMini() {
               <HugeiconsIcon icon={ICON_MAP.gross} size={13} strokeWidth={1.75} aria-hidden="true" />
               Gross
             </dt>
-            <dd className="measured mt-[var(--space-3xs)] text-lg font-medium text-[var(--color-ink)]">
+            <dd className="measured mt-[var(--space-3xs)] text-lg font-medium lg:text-md xl:text-lg text-[var(--color-ink)]">
               32,440&nbsp;kg
             </dd>
           </div>
@@ -48,7 +48,7 @@ export function SampleSlipMini() {
               <HugeiconsIcon icon={ICON_MAP.tare} size={13} strokeWidth={1.75} aria-hidden="true" />
               Tare
             </dt>
-            <dd className="measured mt-[var(--space-3xs)] text-lg font-medium text-[var(--color-ink)]">
+            <dd className="measured mt-[var(--space-3xs)] text-lg font-medium lg:text-md xl:text-lg text-[var(--color-ink)]">
               6,700&nbsp;kg
             </dd>
           </div>
@@ -57,7 +57,7 @@ export function SampleSlipMini() {
               <HugeiconsIcon icon={ICON_MAP.net} size={13} strokeWidth={1.75} aria-hidden="true" />
               Net
             </dt>
-            <dd className="measured mt-[var(--space-3xs)] text-lg font-medium text-[var(--color-cool)]">
+            <dd className="measured mt-[var(--space-3xs)] text-lg font-medium lg:text-md xl:text-lg text-[var(--color-cool)]">
               25,740&nbsp;kg
             </dd>
           </div>

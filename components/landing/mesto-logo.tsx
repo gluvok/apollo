@@ -11,8 +11,8 @@ export function MestoLogo({ compact = false, priority = false }: MestoLogoProps)
       <Image
         src="/logo.png"
         alt=""
-        width={1640}
-        height={985}
+        width={656}
+        height={394}
         sizes={compact ? "30px" : "36px"}
         className={
           compact

@@ -22,6 +22,9 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  /* Only name the bg-muted/bg-accent utilities; tokens.css keeps these two vars as text colours. */
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
   --color-accent-foreground: var(--accent-foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-secondary-foreground: var(--secondary-foreground);

@@ -38,11 +38,10 @@ export function WeighbridgeDiagram() {
   const [phase, setPhase] = useState<PhaseState>("synced");
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
   const [inView, setInView] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const shouldPlay = inView && !userPaused && !hovered && !focused && !reducedMotion;
+  const shouldPlay = inView && !userPaused && !hovered && !reducedMotion;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -243,7 +242,7 @@ export function WeighbridgeDiagram() {
       tl.timeScale(1.5);
       tl.seek(22.3);
     },
-    { scope: rootRef, dependencies: [reducedMotion] },
+    { scope: rootRef, dependencies: [reducedMotion], revertOnUpdate: true },
   );
 
   const status = PHASE_COPY[phase];
@@ -255,12 +254,6 @@ export function WeighbridgeDiagram() {
       data-kind="product"
       data-alt="Animated Mesto Automations weighbridge schematic drawn with roughjs showing dual ANPR, load cells, safety hold, and offline local LAN ledger"
       data-loop
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false);
-      }}
     >
       <Card className="gap-0 border border-[var(--color-rule)] py-0 ring-0">
         <CardHeader className="flex flex-row flex-nowrap items-center justify-between gap-[var(--space-sm)] px-[var(--space-md)] py-[var(--space-sm)]">
@@ -304,30 +297,36 @@ export function WeighbridgeDiagram() {
             </SketchBadge>
           </div>
 
-          <CardAction className="self-center">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setUserPaused((p) => !p)}
-              aria-pressed={userPaused}
-              aria-label={userPaused ? "Play weighbridge animation" : "Pause weighbridge animation"}
-              className="min-h-11 min-w-11 shrink-0 bg-[var(--color-paper)] px-3 text-sm"
-            >
-              <HugeiconsIcon
-                icon={userPaused ? ICON_MAP.play : ICON_MAP.pause}
-                size={14}
-                strokeWidth={1.75}
-                data-icon="inline-start"
-                aria-hidden="true"
-              />
-              <span className="hidden sm:inline">{userPaused ? "Play" : "Pause"}</span>
-            </Button>
-          </CardAction>
+          {reducedMotion ? null : (
+            <CardAction className="self-center">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setUserPaused((p) => !p)}
+                aria-pressed={userPaused}
+                aria-label={userPaused ? "Play weighbridge animation" : "Pause weighbridge animation"}
+                className="min-h-11 min-w-11 shrink-0 bg-[var(--color-paper)] px-3 text-sm"
+              >
+                <HugeiconsIcon
+                  icon={userPaused ? ICON_MAP.play : ICON_MAP.pause}
+                  size={14}
+                  strokeWidth={1.75}
+                  data-icon="inline-start"
+                  aria-hidden="true"
+                />
+                <span className="hidden sm:inline">{userPaused ? "Play" : "Pause"}</span>
+              </Button>
+            </CardAction>
+          )}
         </CardHeader>
 
         <Separator />
 
-        <CardContent className="p-0">
+        <CardContent
+          className="p-0"
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+        >
           <WeighbridgeScene />
           <Separator />
           <TelemetryReadout

@@ -11,3 +11,4 @@ export function getSiteUrl(rawUrl = env.NEXT_PUBLIC_SITE_URL): string {
 }
 
 export const SITE_URL = getSiteUrl();
+export const CONTACT_EMAIL = "info@mestoautomations.com";

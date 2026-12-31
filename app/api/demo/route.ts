@@ -53,18 +53,29 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(10000),
     });
 
-    if (!upstream.ok) {
+    // SplitForms can answer 200 without accepting the message, so the body decides.
+    const result = (await upstream.json().catch(() => null)) as {
+      success?: boolean;
+      code?: string;
+    } | null;
+
+    if (!upstream.ok || result?.success !== true) {
+      console.error("SplitForms rejected a demo request", {
+        status: upstream.status,
+        code: result?.code,
+      });
       return NextResponse.json(
         {
           error:
             "We could not submit your request right now. Please try again in a moment.",
         },
-        { status: upstream.status >= 400 && upstream.status < 500 ? upstream.status : 502 },
+        { status: upstream.status === 429 ? 429 : 502 },
       );
     }
 
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error("Could not reach SplitForms", error);
     return NextResponse.json(
       {
         error:

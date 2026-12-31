@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Separator } from "@/components/ui/separator";
+import { CONTACT_EMAIL } from "@/lib/site";
 import { ICON_MAP } from "./icon-map";
 import { MestoLogo } from "./mesto-logo";
 
@@ -24,7 +25,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="band-notebook border-t border-[var(--color-rule)]">
+    <footer id="footer" className="band-notebook border-t border-[var(--color-rule)]">
       <div className="site-container grid grid-cols-1 gap-[var(--space-2xl)] py-[var(--space-2xl)] md:grid-cols-12">
         <div className="md:col-span-5">
           <a href="#top" aria-label="Mesto Automations home" className="inline-flex items-center">
@@ -34,6 +35,16 @@ export function SiteFooter() {
             Unmanned weighbridge automation. Offline-first edge computing, LAN sync, and existing
             IP camera support for industrial sites.
           </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link mt-[var(--space-md)]">
+            <HugeiconsIcon
+              icon={ICON_MAP.email}
+              size={15}
+              strokeWidth={1.75}
+              className="shrink-0 text-[var(--color-muted)]"
+              aria-hidden="true"
+            />
+            <span>{CONTACT_EMAIL}</span>
+          </a>
         </div>
 
         <div className="grid grid-cols-2 gap-[var(--space-xl)] md:col-span-7 md:justify-items-end">

@@ -127,7 +127,7 @@ export function AuditSlip() {
             <Separator />
 
             <CardContent className="p-0">
-              <div className="grid grid-cols-1 divide-y divide-[var(--color-rule)] sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] sm:divide-x sm:divide-y-0">
+              <div className="grid grid-cols-1 divide-y divide-[var(--color-rule)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)] md:divide-x md:divide-y-0">
                 <div className="relative px-[var(--space-lg)] py-[var(--space-xl)] sm:px-[var(--space-xl)]">
                   <svg
                     viewBox="0 0 200 100"
@@ -164,7 +164,7 @@ export function AuditSlip() {
                   </div>
                 </div>
 
-                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] md:flex md:flex-col md:justify-center sm:px-[var(--space-xl)]">
                   <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
                       icon={ICON_MAP.gross}
@@ -182,7 +182,7 @@ export function AuditSlip() {
                   </p>
                 </div>
 
-                <div className="px-[var(--space-lg)] py-[var(--space-lg)] sm:flex sm:flex-col sm:justify-center sm:px-[var(--space-xl)]">
+                <div className="px-[var(--space-lg)] py-[var(--space-lg)] md:flex md:flex-col md:justify-center sm:px-[var(--space-xl)]">
                   <p className="inline-flex items-center gap-[var(--space-xs)] text-sm font-medium text-[var(--color-muted)]">
                     <HugeiconsIcon
                       icon={ICON_MAP.tare}

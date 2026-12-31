@@ -24,6 +24,7 @@ afterEach(() => {
   if (originalSiteUrl === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
   else process.env.NEXT_PUBLIC_SITE_URL = originalSiteUrl;
 
+  vi.unstubAllEnvs();
   vi.restoreAllMocks();
   vi.resetModules();
 });
@@ -100,6 +101,25 @@ describe("env validation (@t3-oss/env-nextjs)", () => {
     expect(errorSpy).toHaveBeenCalled();
   });
 
+  it("requires an http(s) NEXT_PUBLIC_SITE_URL in production", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    process.env.SPLITFORMS_ACCESS_KEY = "test-key";
+    delete process.env.SKIP_ENV_VALIDATION;
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    vi.resetModules();
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    await expect(import("./env")).rejects.toThrow("Invalid environment variables");
+
+    vi.resetModules();
+    process.env.NEXT_PUBLIC_SITE_URL = "ftp://example.com";
+    await expect(import("./env")).rejects.toThrow("Invalid environment variables");
+
+    vi.resetModules();
+    process.env.NEXT_PUBLIC_SITE_URL = "https://example.com";
+    await expect(import("./env")).resolves.toHaveProperty("env");
+  });
+
   it("strips trailing slashes in getSiteUrl", async () => {
     vi.resetModules();
     process.env.SPLITFORMS_ACCESS_KEY = "test-key";
@@ -109,6 +129,18 @@ describe("env validation (@t3-oss/env-nextjs)", () => {
     expect(getSiteUrl(undefined)).toBe("http://localhost:3000");
   });
 });
+
+function validRequest() {
+  return new Request("http://localhost:3000/api/demo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: "ops@example.com",
+      phone: "+91 98765 43210",
+      query: "Multi-bridge LAN setup inquiry for three plants.",
+    }),
+  });
+}
 
 describe("POST /api/demo", () => {
   it("returns 400 on invalid JSON", async () => {
@@ -140,7 +172,7 @@ describe("POST /api/demo", () => {
     const POST = await loadRoute("test-secret-key");
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
-      .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+      .mockResolvedValue(new Response(JSON.stringify({ success: true }), { status: 200 }));
 
     const req = new Request("http://localhost:3000/api/demo", {
       method: "POST",
@@ -166,20 +198,42 @@ describe("POST /api/demo", () => {
     expect("phone" in sent).toBe(false);
   });
 
-  it("returns 502 when upstream SplitForms fails with 500", async () => {
+  it.each([
+    { name: "500", response: () => new Response("err", { status: 500 }), expected: 502 },
+    {
+      name: "401",
+      response: () => Response.json({ success: false, code: "bad_key" }, { status: 401 }),
+      expected: 502,
+    },
+    {
+      name: "429",
+      response: () => Response.json({ success: false, code: "rate_limited" }, { status: 429 }),
+      expected: 429,
+    },
+    { name: "200 with success: false", response: () => Response.json({ success: false }), expected: 502 },
+    { name: "200 without JSON", response: () => new Response("<html></html>"), expected: 502 },
+  ])("returns $expected and logs when SplitForms answers $name", async ({ response, expected }) => {
     const POST = await loadRoute("test-secret-key");
-    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("err", { status: 500 }));
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(response());
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
-    const req = new Request("http://localhost:3000/api/demo", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: "ops@example.com",
-        phone: "+91 98765 43210",
-        query: "Multi-bridge LAN setup inquiry for three plants.",
-      }),
-    });
-    const res = await POST(req);
+    const res = await POST(validRequest());
+
+    expect(res.status).toBe(expected);
+    expect(errorSpy).toHaveBeenCalledTimes(1);
+    const logged = JSON.stringify(errorSpy.mock.calls);
+    expect(logged).not.toContain("test-secret-key");
+    expect(logged).not.toContain("ops@example.com");
+  });
+
+  it("returns 502 and logs when SplitForms cannot be reached", async () => {
+    const POST = await loadRoute("test-secret-key");
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new DOMException("timed out", "TimeoutError"));
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const res = await POST(validRequest());
+
     expect(res.status).toBe(502);
+    expect(errorSpy).toHaveBeenCalledTimes(1);
   });
 });

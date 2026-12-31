@@ -20,6 +20,7 @@ const NAV_LINKS = [
   { href: "#proof", label: "Sample slip", icon: ICON_MAP.sampleSlip },
   { href: "#retrofit", label: "Retrofit", icon: ICON_MAP.retrofit },
   { href: "#faq", label: "FAQ", icon: ICON_MAP.faq },
+  { href: "#footer", label: "Contact", icon: ICON_MAP.email },
 ] as const;
 
 export function SiteHeader() {
@@ -36,7 +37,7 @@ export function SiteHeader() {
           <MestoLogo priority />
         </a>
 
-        <div className="hidden items-center gap-[var(--space-lg)] md:flex">
+        <div className="hidden items-center gap-[var(--space-lg)] lg:flex">
           <nav aria-label="Primary" className="flex items-center gap-[var(--space-lg)]">
             {NAV_LINKS.map((link) => (
               <a key={link.href} href={link.href} className="nav-link">
@@ -78,7 +79,7 @@ export function SiteHeader() {
                 variant="outline"
                 size="icon"
                 aria-label="Open menu"
-                className="min-h-11 min-w-11 bg-[var(--color-paper-2)] md:hidden"
+                className="min-h-11 min-w-11 bg-[var(--color-paper-2)] lg:hidden"
               />
             }
           >

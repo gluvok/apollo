@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -20,7 +21,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { demoSchema, type DemoFormValues } from "@/lib/demo-schema";
 import { ICON_MAP } from "./icon-map";
 
+const subscribeNever = () => () => {};
+
 export function PilotForm() {
+  // Submitting before hydration would be a native GET that puts the answers in the URL.
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const confirmationRef = useRef<HTMLDivElement>(null);
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -29,12 +35,17 @@ export function PilotForm() {
     handleSubmit,
     reset,
     setError,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<DemoFormValues>({
     resolver: zodResolver(demoSchema),
     mode: "onTouched",
     defaultValues: { email: "", phone: "", query: "" },
   });
+
+  useEffect(() => {
+    if (submittedEmail) confirmationRef.current?.focus();
+  }, [submittedEmail]);
 
   const onSubmit = async (values: DemoFormValues) => {
     setServerError(null);
@@ -61,10 +72,12 @@ export function PilotForm() {
 
       if (!response.ok) {
         if (data?.fieldErrors) {
-          for (const [field, message] of Object.entries(data.fieldErrors)) {
-            if (field === "email" || field === "phone" || field === "query") {
-              setError(field, { type: "server", message });
-            }
+          let shouldFocus = true;
+          for (const field of ["email", "phone", "query"] as const) {
+            const message = data.fieldErrors[field];
+            if (!message) continue;
+            setError(field, { type: "server", message }, { shouldFocus });
+            shouldFocus = false;
           }
         }
         setServerError(
@@ -84,7 +97,7 @@ export function PilotForm() {
   if (submittedEmail) {
     return (
       <Card className="border border-[var(--color-ok)]/50 p-[var(--space-lg)] ring-0 sm:p-[var(--space-xl)]">
-        <CardContent className="p-0" role="status">
+        <CardContent ref={confirmationRef} tabIndex={-1} className="p-0 outline-none" role="status">
           <div className="flex items-center gap-[var(--space-xs)] text-md font-medium text-[var(--color-ok)]">
             <HugeiconsIcon
               icon={ICON_MAP.confirmed}
@@ -103,9 +116,12 @@ export function PilotForm() {
             type="button"
             variant="outline"
             onClick={() => {
-              setSubmittedEmail(null);
-              setServerError(null);
-              reset({ email: "", phone: "", query: "" });
+              flushSync(() => {
+                setSubmittedEmail(null);
+                setServerError(null);
+                reset({ email: "", phone: "", query: "" });
+              });
+              setFocus("email");
             }}
             className="mt-[var(--space-md)] min-h-12 bg-[var(--color-paper-2)] px-6 text-base"
           >
@@ -153,7 +169,7 @@ export function PilotForm() {
                 aria-required="true"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby="demo-email-help"
-                disabled={isSubmitting}
+                readOnly={isSubmitting}
                 className="min-h-12 bg-[var(--color-paper-2)] px-4 text-base md:text-base"
                 {...register("email")}
               />
@@ -191,7 +207,7 @@ export function PilotForm() {
                 placeholder="+91 98765 43210"
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby="demo-phone-help"
-                disabled={isSubmitting}
+                readOnly={isSubmitting}
                 className="min-h-12 bg-[var(--color-paper-2)] px-4 text-base md:text-base"
                 {...register("phone")}
               />
@@ -228,7 +244,7 @@ export function PilotForm() {
               aria-required="true"
               aria-invalid={Boolean(errors.query)}
               aria-describedby="demo-query-help"
-              disabled={isSubmitting}
+              readOnly={isSubmitting}
               className="min-h-28 resize-none bg-[var(--color-paper-2)] px-4 py-3 text-base md:text-base"
               {...register("query")}
             />
@@ -261,9 +277,10 @@ export function PilotForm() {
           <div className="flex flex-wrap items-center justify-between gap-[var(--space-md)]">
             <Button
               type="submit"
-              disabled={isSubmitting}
+              disabled={!hydrated || isSubmitting}
+              focusableWhenDisabled={hydrated}
               aria-busy={isSubmitting}
-              className="min-h-12 shrink-0 px-6 text-base"
+              className="min-h-12 shrink-0 px-6 text-base data-disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>
